@@ -3,7 +3,6 @@
 
 
 /* UR shared visual language — planting calendar */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 .cal-page{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;background:radial-gradient(circle at 95% 0,#e7f0e4 0,transparent 25%),var(--cal-bg)}
 .cal-header{position:sticky;top:0;z-index:35;background:#ffffffed;backdrop-filter:blur(14px);box-shadow:0 5px 24px #123d2d08}
 .cal-brand img{box-shadow:0 5px 14px #123d2d16}
