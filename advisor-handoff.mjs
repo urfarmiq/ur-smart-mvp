@@ -1,5 +1,5 @@
 // Free, explicit handoff only: no network requests, model keys or automatic sharing.
-const INDEX_NAMES=['NDVI','NDMI','SAVI','OSAVI','MSAVI2','EVI','GNDVI','NDRE','MNDWI','NBR','MSI','CIgreen','NDRE2','NDRE3','CIrededge','NIRv'];
+const INDEX_NAMES=['NDVI','NDMI','SAVI','OSAVI','MSAVI2','EVI','GNDVI','NDRE','MNDWI','NBR','MSI','CIgreen','NDRE2','NDRE3','CIrededge','NIRv','MTCI','IRECI','REIP'];
 const text=(value,max=2000)=>typeof value==='string'&&value.trim()?value.trim().slice(0,max):null;
 const finite=(value,min=-Infinity,max=Infinity)=>{
  if(value==null||typeof value==='boolean'||typeof value==='object'||typeof value==='string'&&!value.trim())return null;
