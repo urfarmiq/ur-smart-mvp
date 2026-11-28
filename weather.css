@@ -7,3 +7,35 @@
 .rain-gap{--hours:1;flex:0 0 calc(var(--hours)*35px);align-self:flex-end;min-width:3px;height:37px;margin-bottom:10px;border-radius:4px;background:repeating-linear-gradient(135deg,#e1e7ed 0 3px,#f7f9fb 3px 6px)}
 
 .account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}.account-actions button{background:#eef5f9;color:#246082;border:1px solid #c9dce8;padding:8px 12px;font-size:12px;cursor:pointer}.account-actions a{font-size:12px}.account-actions button:disabled{opacity:.6}
+
+
+/* UR unified agricultural weather experience */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{--green:#176d4a;--forest:#123d2d;--ink:#1d3b2c;--muted:#63796d;--line:#dce8dc;--bg:#f5f8f3;--soft:#edf5e9;--gold:#e7c17a;--shadow:0 10px 30px #123d2d0b}
+body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,Arial,sans-serif;background:radial-gradient(circle at 90% 0,#e5efe2 0,transparent 30%),var(--bg);color:var(--ink);line-height:1.8}
+.app-header{position:sticky;top:0;z-index:40;background:#ffffffed;backdrop-filter:blur(14px);box-shadow:0 5px 24px #123d2d08}
+.brand{color:var(--forest)}.brand-mark{background:#e8f1e5}
+nav a{color:#526d5c}nav [aria-current]{color:var(--green);border-color:var(--green)}
+main{max-width:1200px;padding-top:30px;padding-bottom:44px}
+.page-heading h1{color:var(--forest);font-size:clamp(28px,3vw,36px)}
+.timezone-tag,.tag{background:#edf5e9;color:#386b4d}
+.location-panel,.panel{border-color:var(--line);box-shadow:var(--shadow);border-radius:18px}
+.location-panel>summary{min-height:64px}
+.location-controls button{background:var(--green);font-family:inherit;font-weight:800}
+select,button{font-family:inherit;border-radius:11px}
+select{border-color:#cbd9ce;background:#fff}
+.current-panel{background:linear-gradient(118deg,#123d2d,#1d6949 72%,#39815b);box-shadow:0 15px 38px #123d2d20;border-radius:22px}
+.model-tag{background:#ffffff18;border-color:#ffffff35}
+.forecast-layout{gap:18px}
+.panel{padding:22px}
+h2{color:var(--forest)}
+.metric{background:#ffffff12;border-color:#ffffff25}
+.rain-next{background:#edf5e9;color:#315b42}
+.rain-amount{color:#176d4a}
+.rain-bar-fill{background:#5d9f78}
+.hour-card:first-child{background:#eff6eb}
+.status.error{background:#fff0e9}
+button:hover{filter:brightness(1.05)}
+@media(max-width:720px){.app-header{padding:12px 14px;flex-wrap:wrap}.brand{font-size:17px}.app-header nav{width:100%;overflow-x:auto;gap:17px}.app-header nav a{white-space:nowrap;font-size:12px}.app-header nav a:last-child{padding-inline-end:4px}main{padding:20px 13px 30px}.page-heading h1{font-size:27px}.current-panel{padding:20px 17px}.panel{padding:17px}.location-controls{grid-template-columns:1fr}.location-controls button{width:100%}.current-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
