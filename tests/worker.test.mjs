@@ -223,3 +223,14 @@ test('plant health routes keep existing origin and authentication gates without 
  response=await worker.fetch(new Request('https://worker.test/plant-health',{method:'POST',headers:{Origin:origin,'content-type':'application/json'},body:'{}'}),configured);
  assert.equal(response.status,401);assert.equal(response.headers.get('access-control-allow-origin'),origin);assert.equal(response.headers.get('cache-control'),'no-store');
 });
+
+test('field map exposes every Sentinel-2 index supported by the raster worker',async()=>{
+ const html=await readFile(new URL('../field-map.html',import.meta.url),'utf8');
+ const selector=html.match(/<select id="mapIndicator">([\\s\\S]*?)<\\/select>/)?.[1]||'';
+ const options=[...selector.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
+ const expected=['NDVI','NDMI','SAVI','OSAVI','MSAVI2','EVI','GNDVI','NDRE','MNDWI','NBR','MSI','CIgreen','NDRE2','NDRE3','CIrededge','NIRv','MTCI','IRECI','REIP'];
+ assert.deepEqual(options,expected);
+ const workerSource=await readFile(new URL('../satellite-backend/worker.js',import.meta.url),'utf8');
+ const expressionBlock=workerSource.match(/const indexExpressions=(\\{[\\s\\S]*?\\});/)?.[1]||'';
+ for(const key of expected)assert.match(expressionBlock,new RegExp('(?:^|,)'+key+':'));
+});
