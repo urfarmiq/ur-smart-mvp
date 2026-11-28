@@ -6,7 +6,6 @@
 @media(max-width:900px){.ag-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-map-layout{grid-template-columns:1.5fr 1fr}}
 @media(max-width:640px){main{padding:0 10px}.ag-map-layout{grid-template-columns:1fr}.ag-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ag-preview-card{padding:6px}.ag-preview-card strong{font-size:11px;min-height:34px}.ag-preview{aspect-ratio:1/1}.ag-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-summary-grid{grid-template-columns:1fr}.field-map{height:380px}}
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 :root{--ur-forest:#123d2d;--ur-green:#176d4a;--ur-gold:#e7c17a;--ur-ink:#1c392b;--ur-muted:#667b6e;--ur-line:#dce8dc}
 *{box-sizing:border-box}
 body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,sans-serif!important;background:radial-gradient(circle at 100% 0,#e5efe3,transparent 32%),#f5f8f4!important;color:var(--ur-ink)!important;line-height:1.8}
@@ -29,6 +28,54 @@ a{color:#176d4a}
 details summary{font-weight:800}
 @media(max-width:650px){main{width:calc(100% - 22px)!important;margin:18px auto 34px!important}.panel{padding:16px!important}main>h1{font-size:29px}.grid,.map-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+
+/* UR phase 3 — satellite analysis workspace */
+:root{--ur-surface:#fff;--ur-border:#dce8dc;--ur-shadow:0 14px 38px #123d2d0c}
+body{background:radial-gradient(circle at 95% 0,#e5efe3,transparent 32%),#f5f8f4!important}
+body>header{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0}
+body>header a{float:none!important}
+main>h1{letter-spacing:-.35px;margin-top:4px}
+main>p.muted{font-size:15px;max-width:1000px}
+.panel{border-radius:19px!important;box-shadow:var(--ur-shadow)!important;overflow:hidden}
+.panel>h2{display:flex;align-items:center;gap:9px}
+.panel>h2:before{content:"";width:5px;height:25px;border-radius:8px;background:#d4b36a;display:inline-block}
+#status{border:1px solid #dce9dd;padding:13px 15px!important;line-height:1.8}
+#boundary{background:linear-gradient(145deg,#f7faf6,#edf5ed)!important}
+#autoAnalyze{min-height:52px;font-size:16px;background:linear-gradient(120deg,#1d7650,#123d2d)!important;box-shadow:0 8px 18px #123d2d20}
+#autoAnalyze:disabled{opacity:.65;cursor:wait}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d4b36a;outline-offset:3px}
+.notice{border-right-width:5px!important;box-shadow:0 5px 18px #123d2d08}
+.ag-dashboard{gap:18px}
+.ag-map-main,.ag-preview-card,.ag-summary,.ag-advice{border-radius:15px!important;border-color:#dce8dc!important;box-shadow:0 8px 24px #123d2d08}
+.ag-preview-card strong{font-size:13px;line-height:1.55}
+.ag-metric{border-radius:14px!important;background:linear-gradient(145deg,#fff,#f7faf6)!important}
+.ag-metric strong{font-size:clamp(19px,2vw,25px)!important}
+.ag-summary dl div{padding:9px 3px}
+.ag-advice{line-height:1.9}
+.index-table{border-collapse:separate!important;border-spacing:0;width:100%;overflow:hidden;border:1px solid #e1e9e2;border-radius:12px}
+.index-table th{background:#f0f5ef}
+.index-table td,.index-table th{padding:11px 10px!important}
+.index-table tbody tr:nth-child(even){background:#fafcf9}
+.index-table tbody tr:hover{background:#edf5ec}
+.field-map{box-shadow:inset 0 0 0 1px #fff}
+.map-legend{font-weight:600}
+.image-viewer{backdrop-filter:blur(8px)}
+@media(max-width:640px){
+ body>header{padding:12px 14px!important}
+ body>header a{font-size:13px}
+ main{width:calc(100% - 20px)!important}
+ main>h1{font-size:27px}
+ .panel{margin:13px 0!important;padding:16px!important}
+ .ag-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ag-preview-card strong{font-size:10px}
+ .ag-metric{padding:10px}
+ .ag-metric strong{font-size:20px!important}
+ .index-table{font-size:12px!important}
+ .index-table td,.index-table th{padding:8px 6px!important}
+}
+@media(prefers-reduced-motion:reduce){.panel,button,.ag-preview-card,.ag-metric{transition:none!important}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
@@ -39,8 +86,8 @@ details summary{font-weight:800}
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="./pwa.css">
 <script type="module" src="./pwa-client.mjs"></script>
-</head><body><header><a href="./index.html">🌱 أور الزراعية</a><a href="./dashboard.html" style="float:left">لوحة المزارع ↩</a></header><main><h1>🛰️ التحليل الفضائي — مجاني خلال الإطلاق</h1><p class="muted">تحليل 19 مؤشرًا طيفيًا من Sentinel‑2، بما فيها مؤشرات الحافة الحمراء والكلوروفيل، ومقارنة تاريخية وخرائط تفاعلية داخل حدود الحقل.</p>
-<div class="notice" id="satellitePaymentNotice"><strong>التحليل الفضائي متاح مجانًا خلال مرحلة الإطلاق</strong><p>استخدم مؤشرات Sentinel‑2 والخرائط التفاعلية دون اشتراك. يلزم تسجيل الدخول وامتلاك الحقل وحفظ حدوده. قد تتأثر المشاهد المتاحة بالغيوم وتغطية الأقمار وحصص مزود البيانات.</p></div>
+</head><body><header><a href="./index.html">🌱 أور الزراعية</a><a href="./dashboard.html" style="float:left">لوحة المزارع ↩</a></header><main><h1>🛰️ التحليل الفضائي للحقول</h1><p class="muted">تحليل 19 مؤشرًا طيفيًا من Sentinel‑2، بما فيها مؤشرات الحافة الحمراء والكلوروفيل، ومقارنة تاريخية وخرائط تفاعلية داخل حدود الحقل.</p>
+<div class="notice" id="satellitePaymentNotice"><strong>إتاحة التحليل الفضائي</strong><p>تتطلب الخدمة تسجيل الدخول وامتلاك الحقل وحفظ حدوده. قد يتطلب التحليل تفعيلًا للحقل بحسب إعدادات الخدمة؛ إذا ظهر طلب التفعيل فستجد خطوات المتابعة داخل المنصة. كما قد تتأثر المشاهد المتاحة بالغيوم وتغطية الأقمار وحصص مزود البيانات.</p></div>
 <div class="notice"><strong>تنبيه علمي:</strong> خدمة Sentinel-2 متصلة بالفعل. تعرض المنصة نتائج الرصد عند نجاح الطلب، مع تاريخ المشهد وجودة العينة وحدود التفسير العلمي.</div>
 <section class="panel"><h2>1. اختر الحقل</h2><div id="status">جارٍ التحقق من تسجيل الدخول...</div><label for="field">الحقول المحفوظة</label><select id="field"><option value="">اختر حقلًا</option></select><button id="refresh" class="secondary">↻ تحديث حقولي</button><div id="boundary" class="result">اختر حقلًا لعرض المساحة وحدوده المحفوظة.</div><a href="./field-map.html">فتح خريطة الحدود ←</a></section>
 <section class="panel"><h2>2. تحليل تلقائي من الأقمار الصناعية</h2><p class="muted">اختر حقلًا محفوظًا لتحليل أحدث مشهد صالح من Sentinel‑2. إذا لم يظهر مشهد خالٍ من الغيوم خلال 65 يومًا، يوسّع البحث تلقائيًا حتى 180 يومًا ويعرض تاريخ المشهد بوضوح.</p><button id="autoAnalyze">🛰️ تحليل الحقل تلقائيًا</button><details><summary style="cursor:pointer;color:#176b45">🔎 أدوات تشخيص الاتصال (عند الحاجة)</summary><button id="testConnection" class="secondary">فحص الاتصال التفصيلي</button><div id="connectionResult" class="result" aria-live="polite">فحص الاتصال يفصل بين مشكلة CORS وطلبات POST.</div></details><div id="autoResult" class="result" aria-live="polite">جاهز لطلب تحليل فعلي من Sentinel-2. اختر حقلًا واضغط زر التحليل.</div></section>
