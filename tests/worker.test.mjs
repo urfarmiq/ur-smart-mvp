@@ -226,11 +226,17 @@ test('plant health routes keep existing origin and authentication gates without 
 
 test('field map exposes every Sentinel-2 index supported by the raster worker',async()=>{
  const html=await readFile(new URL('../field-map.html',import.meta.url),'utf8');
- const selector=html.match(/<select id="mapIndicator">([\\s\\S]*?)<\\/select>/)?.[1]||'';
+ const selectorStart=html.indexOf('<select id="mapIndicator">');
+ const selectorEnd=html.indexOf('</select>',selectorStart);
+ assert.ok(selectorStart>=0&&selectorEnd>selectorStart,'field-map indicator selector exists');
+ const selector=html.slice(selectorStart,selectorEnd);
  const options=[...selector.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
  const expected=['NDVI','NDMI','SAVI','OSAVI','MSAVI2','EVI','GNDVI','NDRE','MNDWI','NBR','MSI','CIgreen','NDRE2','NDRE3','CIrededge','NIRv','MTCI','IRECI','REIP'];
  assert.deepEqual(options,expected);
  const workerSource=await readFile(new URL('../satellite-backend/worker.js',import.meta.url),'utf8');
- const expressionBlock=workerSource.match(/const indexExpressions=(\\{[\\s\\S]*?\\});/)?.[1]||'';
- for(const key of expected)assert.match(expressionBlock,new RegExp('(?:^|,)'+key+':'));
+ const expressionStart=workerSource.indexOf('const indexExpressions=');
+ const expressionEnd=workerSource.indexOf('};',expressionStart);
+ assert.ok(expressionStart>=0&&expressionEnd>expressionStart,'raster worker indicator expressions exist');
+ const expressionBlock=workerSource.slice(expressionStart,expressionEnd);
+ for(const key of expected)assert.ok(expressionBlock.includes(key+':'),key+' is supported by the raster worker');
 });
