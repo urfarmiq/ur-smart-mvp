@@ -77,9 +77,10 @@ export function buildAdvisorReport(input={},now=new Date()){
  const cropKnown=!!report.field.crop&&!/^(غير محدد|محصول غير محدد)$/.test(report.field.crop);
  const stageKnown=!!observations.growth_stage;
  const weatherEvidence=!!weather&&(weather.daily.some(row=>row.precipitation_mm!==null||row.et0_mm!==null||row.tmax_c!==null||row.tmean_c!==null)||Object.values(weather.summary).some(v=>v!==null));
+ const weatherAligned=weatherEvidence&&((report.data_quality.weather_alignment?.days_before_scene||0)>0||(weather.summary.past_valid_days||0)>0);
  const soilEvidence=!!observations.soil_water_lab&&!!observations.soil_moisture;
  const irrigationEvidence=report.irrigation_logs.length>0;
- const good=freshScene&&adequateSample&&cropKnown&&stageKnown&&weatherEvidence&&soilEvidence&&irrigationEvidence;
+ const good=freshScene&&adequateSample&&cropKnown&&stageKnown&&weatherAligned&&soilEvidence&&irrigationEvidence;
  const preliminary=freshScene&&adequateSample&&cropKnown;
  report.data_quality.readiness={
   level:good?'good':preliminary?'preliminary':'insufficient',
@@ -90,6 +91,7 @@ export function buildAdvisorReport(input={},now=new Date()){
    ...(!cropKnown?['حدد المحصول']:[]),
    ...(!stageKnown?['حدد مرحلة نمو المحصول']:[]),
    ...(!weatherEvidence?['أضف بيانات طقس صالحة ومؤرخة']:[]),
+   ...(weatherEvidence&&!weatherAligned?['أضف بيانات طقس تاريخية تسبق المشهد؛ التوقعات اللاحقة لا تكفي لتفسيره']:[]),
    ...(!soilEvidence?['أضف رطوبة الجذور وتحليل التربة/المياه']:[]),
    ...(!irrigationEvidence?['أضف سجل الري السابق']:[])
   ],
