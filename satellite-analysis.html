@@ -5,6 +5,77 @@
 .ag-dashboard{display:grid;gap:16px;margin:16px 0}.ag-dashboard h3,.ag-dashboard h4{margin:0 0 10px;color:#173d2b}.ag-map-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(250px,1fr);gap:14px;align-items:start}.ag-map-main,.ag-preview-card,.ag-summary,.ag-advice{background:#fff;border:1px solid #dce8df;border-radius:14px;padding:12px}.ag-map-main{min-width:0}.ag-preview-grid{display:grid;gap:10px}.ag-preview-card{padding:10px}.ag-preview-card strong{display:block;font-size:14px;margin-bottom:7px}.ag-preview{position:relative;width:100%;aspect-ratio:1.42/1;overflow:hidden;border-radius:9px;background:#e8efe9;direction:ltr}/* Leaflet owns positioning and sizing of tiles and image overlays inside previews. */.ag-preview-empty{display:grid;place-items:center;height:100%;font-size:13px;color:#60766a;direction:rtl}.ag-legend{height:8px;border-radius:10px;background:linear-gradient(90deg,#d83f32,#f1d64a,#11a35a);margin-top:7px}.ag-legend[data-index="NDMI"]{background:linear-gradient(90deg,#e34c3c,#f2d84a,#176cf1)}.ag-scale{display:flex;justify-content:space-between;font-size:11px;color:#60766a}.ag-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.ag-metric{border:1px solid #e1e9e3;border-radius:12px;padding:12px;background:#f9fbf9;min-width:0}.ag-metric small{display:block;color:#65786c;line-height:1.35}.ag-metric strong{display:block;font:700 23px/1.4 Inter,"IBM Plex Sans Arabic",sans-serif;color:#172b20;direction:ltr;text-align:right}.ag-metric em{display:block;font-style:normal;color:#6c7e72;font-size:11px}.ag-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ag-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}.ag-summary dl div{padding:6px 2px;border-bottom:1px solid #edf1ee}.ag-summary dt{color:#60766a}.ag-summary dd{margin:0;font-weight:600}.ag-dashboard-intro{margin:0;color:#60766a}.ag-dashboard-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.ag-unavailable{font-size:13px!important;color:#8b6b24!important;direction:rtl!important;text-align:right!important;font-family:inherit!important}.ag-dashboard .result{margin:0}
 @media(max-width:900px){.ag-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.ag-map-layout{grid-template-columns:1.5fr 1fr}}
 @media(max-width:640px){main{padding:0 10px}.ag-map-layout{grid-template-columns:1fr}.ag-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ag-preview-card{padding:6px}.ag-preview-card strong{font-size:11px;min-height:34px}.ag-preview{aspect-ratio:1/1}.ag-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-summary-grid{grid-template-columns:1fr}.field-map{height:380px}}
+
+:root{--ur-forest:#123d2d;--ur-green:#176d4a;--ur-gold:#e7c17a;--ur-ink:#1c392b;--ur-muted:#667b6e;--ur-line:#dce8dc}
+*{box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,sans-serif!important;background:radial-gradient(circle at 100% 0,#e5efe3,transparent 32%),#f5f8f4!important;color:var(--ur-ink)!important;line-height:1.8}
+body>header{position:sticky;top:0;z-index:50;background:#123d2df2!important;padding:14px max(18px,calc((100% - 1420px)/2))!important;box-shadow:0 8px 28px #0e2b1e22;backdrop-filter:blur(12px)}
+body>header a{font-weight:800!important;color:#fff!important;text-decoration:none}
+main{width:min(1420px,calc(100% - 34px))!important;margin:28px auto 50px!important;padding:0!important}
+main>h1{font-size:clamp(28px,4vw,42px);line-height:1.45;margin:0 0 8px;color:var(--ur-forest)!important}
+main>p.muted{font-size:15px;max-width:980px;line-height:1.9;margin:0 0 20px}
+.panel{border:1px solid var(--ur-line)!important;border-radius:18px!important;padding:clamp(17px,2.5vw,26px)!important;margin:18px 0!important;box-shadow:0 12px 34px #153b220b!important}
+.panel h2{font-size:22px;color:var(--ur-forest)!important;margin-top:0}
+.notice{border-radius:14px!important;padding:16px 19px!important;margin:14px 0!important;border:1px solid #d4e5d0!important;background:#edf5e9!important;color:#254b35}
+.notice strong{color:#17472f}
+input,select,button{font:inherit!important;border-radius:10px!important;min-height:46px}
+input,select{border:1px solid #cbd9ce!important;background:#fff!important;padding:9px 12px!important}
+button{font-weight:800!important;background:#176d4a!important;color:#fff!important;padding:10px 16px!important;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.secondary{background:#e8f2e6!important;color:#175638!important;border:1px solid #d4e4d0}
+.result{border-radius:12px!important;background:#f7faf6!important;border:1px solid #e2ebe0!important;padding:14px!important;line-height:1.8}
+a{color:#176d4a}
+details summary{font-weight:800}
+@media(max-width:650px){main{width:calc(100% - 22px)!important;margin:18px auto 34px!important}.panel{padding:16px!important}main>h1{font-size:29px}.grid,.map-grid{grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+
+
+/* UR phase 3 — satellite analysis workspace */
+:root{--ur-surface:#fff;--ur-border:#dce8dc;--ur-shadow:0 14px 38px #123d2d0c}
+body{background:radial-gradient(circle at 95% 0,#e5efe3,transparent 32%),#f5f8f4!important}
+body>header{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0}
+body>header a{float:none!important}
+main>h1{letter-spacing:-.35px;margin-top:4px}
+main>p.muted{font-size:15px;max-width:1000px}
+.panel{border-radius:19px!important;box-shadow:var(--ur-shadow)!important;overflow:hidden}
+.panel>h2{display:flex;align-items:center;gap:9px}
+.panel>h2:before{content:"";width:5px;height:25px;border-radius:8px;background:#d4b36a;display:inline-block}
+#status{border:1px solid #dce9dd;padding:13px 15px!important;line-height:1.8}
+#boundary{background:linear-gradient(145deg,#f7faf6,#edf5ed)!important}
+#autoAnalyze{min-height:52px;font-size:16px;background:linear-gradient(120deg,#1d7650,#123d2d)!important;box-shadow:0 8px 18px #123d2d20}
+#autoAnalyze:disabled{opacity:.65;cursor:wait}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d4b36a;outline-offset:3px}
+.notice{border-right-width:5px!important;box-shadow:0 5px 18px #123d2d08}
+.ag-dashboard{gap:18px}
+.ag-map-main,.ag-preview-card,.ag-summary,.ag-advice{border-radius:15px!important;border-color:#dce8dc!important;box-shadow:0 8px 24px #123d2d08}
+.ag-preview-card strong{font-size:13px;line-height:1.55}
+.ag-metric{border-radius:14px!important;background:linear-gradient(145deg,#fff,#f7faf6)!important}
+.ag-metric strong{font-size:clamp(19px,2vw,25px)!important}
+.ag-summary dl div{padding:9px 3px}
+.ag-advice{line-height:1.9}
+.index-table{border-collapse:separate!important;border-spacing:0;width:100%;overflow:hidden;border:1px solid #e1e9e2;border-radius:12px}
+.index-table th{background:#f0f5ef}
+.index-table td,.index-table th{padding:11px 10px!important}
+.index-table tbody tr:nth-child(even){background:#fafcf9}
+.index-table tbody tr:hover{background:#edf5ec}
+.field-map{box-shadow:inset 0 0 0 1px #fff}
+.map-legend{font-weight:600}
+.image-viewer{backdrop-filter:blur(8px)}
+@media(max-width:640px){
+ body>header{padding:12px 14px!important}
+ body>header a{font-size:13px}
+ main{width:calc(100% - 20px)!important}
+ main>h1{font-size:27px}
+ .panel{margin:13px 0!important;padding:16px!important}
+ .ag-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ag-preview-card strong{font-size:10px}
+ .ag-metric{padding:10px}
+ .ag-metric strong{font-size:20px!important}
+ .index-table{font-size:12px!important}
+ .index-table td,.index-table th{padding:8px 6px!important}
+}
+@media(prefers-reduced-motion:reduce){.panel,button,.ag-preview-card,.ag-metric{transition:none!important}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
@@ -15,8 +86,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="./pwa.css">
 <script type="module" src="./pwa-client.mjs"></script>
-</head><body><header><a href="./dashboard.html">🌱 UR Smart | أور الزراعية الذكية</a></header><main><h1>🛰️ التحليل الفضائي — مجاني خلال الإطلاق</h1><p class="muted">تحليل 19 مؤشرًا طيفيًا من Sentinel‑2، بما فيها مؤشرات الحافة الحمراء والكلوروفيل، ومقارنة تاريخية وخرائط تفاعلية داخل حدود الحقل.</p>
-<div class="notice" id="satellitePaymentNotice"><strong>التحليل الفضائي متاح مجانًا خلال مرحلة الإطلاق</strong><p>استخدم مؤشرات Sentinel‑2 والخرائط التفاعلية دون اشتراك. يلزم تسجيل الدخول وامتلاك الحقل وحفظ حدوده. قد تتأثر المشاهد المتاحة بالغيوم وتغطية الأقمار وحصص مزود البيانات.</p></div>
+</head><body><header><a href="./index.html">🌱 أور الزراعية</a><a href="./dashboard.html" style="float:left">لوحة المزارع ↩</a></header><main><h1>🛰️ التحليل الفضائي للحقول</h1><p class="muted">تحليل 19 مؤشرًا طيفيًا من Sentinel‑2، بما فيها مؤشرات الحافة الحمراء والكلوروفيل، ومقارنة تاريخية وخرائط تفاعلية داخل حدود الحقل.</p>
+<div class="notice" id="satellitePaymentNotice"><strong>إتاحة التحليل الفضائي</strong><p>تتطلب الخدمة تسجيل الدخول وامتلاك الحقل وحفظ حدوده. قد يتطلب التحليل تفعيلًا للحقل بحسب إعدادات الخدمة؛ إذا ظهر طلب التفعيل فستجد خطوات المتابعة داخل المنصة. كما قد تتأثر المشاهد المتاحة بالغيوم وتغطية الأقمار وحصص مزود البيانات.</p></div>
 <div class="notice"><strong>تنبيه علمي:</strong> خدمة Sentinel-2 متصلة بالفعل. تعرض المنصة نتائج الرصد عند نجاح الطلب، مع تاريخ المشهد وجودة العينة وحدود التفسير العلمي.</div>
 <section class="panel"><h2>1. اختر الحقل</h2><div id="status">جارٍ التحقق من تسجيل الدخول...</div><label for="field">الحقول المحفوظة</label><select id="field"><option value="">اختر حقلًا</option></select><button id="refresh" class="secondary">↻ تحديث حقولي</button><div id="boundary" class="result">اختر حقلًا لعرض المساحة وحدوده المحفوظة.</div><a href="./field-map.html">فتح خريطة الحدود ←</a></section>
 <section class="panel"><h2>2. تحليل تلقائي من الأقمار الصناعية</h2><p class="muted">اختر حقلًا محفوظًا لتحليل أحدث مشهد صالح من Sentinel‑2. إذا لم يظهر مشهد خالٍ من الغيوم خلال 65 يومًا، يوسّع البحث تلقائيًا حتى 180 يومًا ويعرض تاريخ المشهد بوضوح.</p><button id="autoAnalyze">🛰️ تحليل الحقل تلقائيًا</button><details><summary style="cursor:pointer;color:#176b45">🔎 أدوات تشخيص الاتصال (عند الحاجة)</summary><button id="testConnection" class="secondary">فحص الاتصال التفصيلي</button><div id="connectionResult" class="result" aria-live="polite">فحص الاتصال يفصل بين مشكلة CORS وطلبات POST.</div></details><div id="autoResult" class="result" aria-live="polite">جاهز لطلب تحليل فعلي من Sentinel-2. اختر حقلًا واضغط زر التحليل.</div></section>
@@ -146,8 +217,7 @@ $('autoAnalyze').onclick=async()=>{
   const relevant=irrigationLogs.filter(x=>Date.parse(x.irrigated_at)<ref+86400000&&Date.parse(x.irrigated_at)<=Date.now()).sort((a,b)=>Date.parse(b.irrigated_at)-Date.parse(a.irrigated_at));
   const lastIrr= relevant[0]||null,daysSince=lastIrr?Math.max(0,(ref-Date.parse(lastIrr.irrigated_at))/86400000):Infinity;
   const val=sceneIndex(scene,'NDMI'),ndvi=sceneIndex(scene,'NDVI'),coverage=numberOrNaN(scene.coverage_percent),sceneAge=Math.max(0,(Date.now()-ref)/86400000);
-  let score=40; if(Number.isFinite(coverage)){score+=coverage>=60?20:coverage>=25?10:-15} else score-=10;
-  score+=weatherCount>=5?15:weatherCount>0?7:-15;score+=lastIrr?(daysSince<=7?10:3):-12;score+=sceneAge<=5?10:sceneAge<=12?5:-8;score=Math.max(20,Math.min(90,score));
+  const dataStatus=sceneAge>7||!Number.isFinite(coverage)||coverage<70||!Number.isFinite(numberOrNaN(scene.valid_pixels))||numberOrNaN(scene.valid_pixels)<10?"محدود — يلزم مشهد أحدث وعينة صالحة أوسع":"أولي — المؤشرات متاحة لكن الطقس التاريخي وقياسات التربة تحتاج استكمالًا";
   const reasons=[];
   reasons.push("مشهد "+safeDate(scene.date)+"؛ NDMI "+(Number.isFinite(val)?val.toFixed(3):"غير متاح")+" وNDVI "+(Number.isFinite(ndvi)?ndvi.toFixed(3):"غير متاح")+".");
   reasons.push("الطقس السابق للمشهد ("+weatherCount+" أيام مكتملة من 7): مطر "+(weatherCount?rain.toFixed(1):"غير متاح")+" ملم، وتبخر مرجعي ET₀ "+(weatherCount?eto.toFixed(1):"غير متاح")+" ملم.");
@@ -165,8 +235,8 @@ $('autoAnalyze').onclick=async()=>{
   else if(!Number.isFinite(coverage)||coverage<25||!Number.isFinite(numberOrNaN(scene.valid_pixels))||numberOrNaN(scene.valid_pixels)<3)advice="جودة العينة غير كافية أو غير مكتملة؛ تحقق ميدانيًا من حالة الجذور ولا تعمم المتوسط الفضائي على الحقل.";
   weatherText.textContent="طقس الأيام السبعة السابقة للمشهد: مطر "+(weatherCount?rain.toFixed(1)+" ملم":"غير متاح")+"؛ ET₀ "+(weatherCount?eto.toFixed(1)+" ملم":"غير متاح")+"؛ المتوقع خلال 3 أيام: "+(forecastComplete?forecastRain.toFixed(1)+" ملم":"غير متاح")+" — المصدر: ";const weatherLink=document.createElement("a"),licenseLink=document.createElement("a");weatherLink.href=WEATHER_SOURCE_URL;weatherLink.textContent=WEATHER_SOURCE;licenseLink.href=WEATHER_SOURCE_LICENSE_URL;licenseLink.textContent=WEATHER_SOURCE_LICENSE;for(const link of [weatherLink,licenseLink]){link.target="_blank";link.rel="noopener noreferrer";}weatherText.append(weatherLink," — ",licenseLink,"؛ عُدّلت البيانات للعرض والتجميع بتوقيت بغداد. توقعات نموذجية؛ العظمى والصغرى من عينات التوقع المتاحة. لا يوفّر المصدر طقس الأيام الماضية أو ET₀، ولا يُعرض مجموع مطر لفترة ناقصة.");
   recommendationText.textContent=advice;recommendationReason.replaceChildren();reasons.forEach(t=>{const li=document.createElement("li");li.textContent=t;recommendationReason.append(li)});
-  confidence.textContent="مؤشر اكتمال وحداثة البيانات: "+score+"/100 — إرشادي، وليس تقديرًا لدقة التوصية أو صحة التشخيص.";
-  const cropName=analyzedField.crop||"محصول غير محدد";currentRecommendation={crop:cropName,scene,advice,reasons,score,weather:{rain_mm_7d:weatherCount?rain:null,et0_mm_7d:weatherCount?eto:null,forecast_rain_mm_3d:forecastComplete?forecastRain:null},lastIrrigation:lastIrr};
+  confidence.textContent="حالة البيانات: "+dataStatus+". هذا وصف لنقص/توفر المدخلات، وليس درجة ثقة أو احتمال صحة التشخيص.";
+  const cropName=analyzedField.crop||"محصول غير محدد";currentRecommendation={crop:cropName,scene,advice,reasons,dataStatus,weather:{rain_mm_7d:weatherCount?rain:null,et0_mm_7d:weatherCount?eto:null,forecast_rain_mm_3d:forecastComplete?forecastRain:null},lastIrrigation:lastIrr};
  }
  async function loadWeather(){
   try{const [lon,lat]=fieldCenter(data.geometry);const r=await fetch(buildWeatherUrl({latitude:lat,longitude:lon}),{method:'GET',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});if(!analysisIsCurrent())return;if(!r.ok)throw Error("HTTP "+r.status);const payload=await r.json();if(!analysisIsCurrent())return;if(payload.error||payload.timezone!==WEATHER_TIMEZONE||payload.utc_offset_seconds!==10800||!payload.daily?.time?.length)throw Error('استجابة الطقس غير صالحة أو لا تطابق توقيت بغداد.');weatherData=payload;weatherFetchedAt=new Date().toISOString();weatherByDate.clear();(weatherData.daily?.time||[]).forEach((day,i)=>weatherByDate.set(day,{date:day,precipitation_mm:weatherData.daily.precipitation_sum?.[i]??null,et0_mm:weatherData.daily.et0_fao_evapotranspiration?.[i]??null,tmax_c:weatherData.daily.temperature_2m_max?.[i]??null,tmean_c:weatherData.daily.temperature_2m_mean?.[i]??null,source:WEATHER_SOURCE,source_license:WEATHER_SOURCE_LICENSE,modeled:true}));renderWeatherAdvice()}catch(e){if(!analysisIsCurrent())return;weatherText.textContent="تعذر جلب الطقس المرتبط بموقع الحقل: "+e.message;weatherData=null;weatherByDate.clear();renderWeatherAdvice()}
@@ -181,7 +251,7 @@ $('autoAnalyze').onclick=async()=>{
   try{
    const c=currentRecommendation,ndmi=sceneIndex(c.scene,'NDMI');
    const symptom="Sentinel‑2 "+String(c.scene.date).slice(0,10)+"; NDVI "+formatSceneIndex(c.scene,'NDVI')+"; NDMI "+formatSceneIndex(c.scene,'NDMI')+"; weather "+JSON.stringify(c.weather)+"; "+c.reasons.join(" ");
-   const {error}=await client.from("field_recommendations").insert({owner_id:user.id,farm_id:option.dataset.farmId||null,field_id:fieldId,crop:c.crop,growth_stage:null,plant_symptoms:symptom,soil_moisture:Number.isFinite(ndmi)?"NDMI "+ndmi.toFixed(3):null,recommendation:c.advice,confidence:c.score+"/100 اكتمال وحداثة البيانات؛ ليس تقديرًا لدقة التوصية"});
+   const {error}=await client.from("field_recommendations").insert({owner_id:user.id,farm_id:option.dataset.farmId||null,field_id:fieldId,crop:c.crop,growth_stage:null,plant_symptoms:symptom,soil_moisture:Number.isFinite(ndmi)?"NDMI "+ndmi.toFixed(3):null,recommendation:c.advice,confidence:c.dataStatus+"؛ وصف اكتمال البيانات وليس تقديرًا لدقة التوصية"});
    if(error)throw error;saveRecommendation.textContent="✓ حُفظت التوصية";setTimeout(()=>saveRecommendation.textContent="حفظ التوصية في سجل الحقل",2000);
   }catch(e){saveRecommendation.textContent="تعذر الحفظ: "+e.message}finally{saveRecommendation.disabled=false}
  };

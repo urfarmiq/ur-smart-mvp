@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src https://ynsmhtsktbubxfhsekjq.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests; worker-src 'self'; manifest-src 'self'">
 <title>حساب المزارع | UR Smart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>body,button,input,select,textarea{font-family:"IBM Plex Sans Arabic",Inter,Tahoma,Arial,sans-serif}
 body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,Arial,sans-serif;background:#f1f7f2;margin:0;padding:20px;color:#173b2b}
 main{max-width:420px;margin:35px auto;background:white;padding:24px;border-radius:16px}
@@ -15,6 +16,27 @@ input{border:1px solid #bbb}
 button{background:#187044;color:white;border:0;cursor:pointer}
 .secondary{background:#e6efe8;color:#187044}
 #msg{line-height:1.8;overflow-wrap:anywhere}
+
+:root{--ur-forest:#123d2d;--ur-green:#176d4a;--ur-gold:#e7c17a;--ur-line:#dce8dc;--ur-ink:#1b392b}
+*{box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,sans-serif!important;min-height:100vh;background:radial-gradient(circle at 10% 0,#dcebd8 0,transparent 34%),linear-gradient(145deg,#f6f9f4,#edf4ec)!important;color:var(--ur-ink)!important;display:grid;place-items:center;padding:22px!important}
+main{width:min(100%,470px);max-width:470px!important;margin:20px auto!important;background:#fff!important;border:1px solid var(--ur-line);border-radius:24px!important;padding:clamp(24px,6vw,38px)!important;box-shadow:0 24px 70px #123d2d18;position:relative;overflow:hidden}
+main:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,var(--ur-gold),#8dbb8a,var(--ur-green))}
+main>a:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--ur-green);font-size:13px;font-weight:800;text-decoration:none;margin-bottom:18px}
+main>a:first-child:before{content:"🌱";font-size:22px}
+h1{font-size:32px;color:var(--ur-forest)!important;margin:0 0 8px}
+main>p{color:#65796c;line-height:1.9}
+label{display:block;font-size:14px;font-weight:800;color:#355943;margin-top:14px}
+input{width:100%;min-height:50px;border:1px solid #ccd9ce!important;border-radius:12px!important;padding:12px 14px!important;background:#fbfdfb!important;font:inherit!important}
+input:focus{outline:3px solid #d4e7d0;border-color:var(--ur-green)!important}
+button{width:100%;min-height:49px;border-radius:12px!important;font:800 15px 'IBM Plex Sans Arabic',sans-serif!important;background:var(--ur-green)!important;color:#fff!important;margin:12px 0 4px!important;transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.secondary{background:#edf4ea!important;color:var(--ur-green)!important;border:1px solid #d9e7d5}
+#passwordHint{font-size:12px;background:#f5f8f2;border-radius:10px;padding:10px 12px;margin:6px 0;color:#62766a}
+#msg{background:#f5f8f3;border:1px solid #e2ebe0;border-radius:12px;padding:12px;margin-top:14px;font-size:13px}
+main>p:last-child{font-size:12px;text-align:center}
+a{color:var(--ur-green)}
+@media(max-width:480px){body{padding:12px!important}main{border-radius:18px!important;padding:24px 19px!important}h1{font-size:28px}}
 </style>
 <meta name="theme-color" content="#123d2d">
 <link rel="manifest" href="./manifest.webmanifest">

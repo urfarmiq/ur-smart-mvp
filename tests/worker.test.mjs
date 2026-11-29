@@ -223,3 +223,20 @@ test('plant health routes keep existing origin and authentication gates without 
  response=await worker.fetch(new Request('https://worker.test/plant-health',{method:'POST',headers:{Origin:origin,'content-type':'application/json'},body:'{}'}),configured);
  assert.equal(response.status,401);assert.equal(response.headers.get('access-control-allow-origin'),origin);assert.equal(response.headers.get('cache-control'),'no-store');
 });
+
+test('field map exposes every Sentinel-2 index supported by the raster worker',async()=>{
+ const html=await readFile(new URL('../field-map.html',import.meta.url),'utf8');
+ const selectorStart=html.indexOf('<select id="mapIndicator">');
+ const selectorEnd=html.indexOf('</select>',selectorStart);
+ assert.ok(selectorStart>=0&&selectorEnd>selectorStart,'field-map indicator selector exists');
+ const selector=html.slice(selectorStart,selectorEnd);
+ const options=[...selector.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
+ const expected=['NDVI','NDMI','SAVI','OSAVI','MSAVI2','EVI','GNDVI','NDRE','MNDWI','NBR','MSI','CIgreen','NDRE2','NDRE3','CIrededge','NIRv','MTCI','IRECI','REIP'];
+ assert.deepEqual(options,expected);
+ const workerSource=await readFile(new URL('../satellite-backend/worker.js',import.meta.url),'utf8');
+ const expressionStart=workerSource.indexOf('const indexExpressions=');
+ const expressionEnd=workerSource.indexOf('};',expressionStart);
+ assert.ok(expressionStart>=0&&expressionEnd>expressionStart,'raster worker indicator expressions exist');
+ const expressionBlock=workerSource.slice(expressionStart,expressionEnd);
+ for(const key of expected)assert.ok(expressionBlock.includes(key+':'),key+' is supported by the raster worker');
+});

@@ -57,3 +57,30 @@ test('field A to B to A invalidation suppresses the old response even when field
   const status=find(section,node=>node.className==='gemini-status');assert.match(status.textContent,/لم تُعرض التوصية القديمة/);
  }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
 });
+
+test('review screen summarizes dated evidence, missing inputs and index coverage before consent',async()=>{
+ class Element{
+  constructor(tag){this.tagName=tag;this.textContent='';this.children=[];this.style={};this.value='';this.checked=false;this.isConnected=true;}
+  setAttribute(){}
+  append(...nodes){this.children.push(...nodes);}
+  replaceChildren(...nodes){this.children=nodes;this.textContent='';}
+ }
+ const previousDocument=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};
+ const flatten=node=>[node.textContent||'',...(node.children||[]).filter(child=>typeof child==='object').map(flatten)].join(' ');
+ try{
+  const section=createGeminiAdvisor({endpoint:'https://example.workers.dev',getContext:()=>({fieldId,report:{...report,satellite:{...report.satellite,series:[{date:'2026-10-15',indices:{NDVI:.4,NDMI:.2}},{date:'2026-10-20',indices:{NDVI:.5,NDMI:null}}]}}}),getSession:async()=>({access_token:'test'}),fetchImpl:async()=>new Response(JSON.stringify({available:true}))});
+  await new Promise(resolve=>setImmediate(resolve));
+  const prepare=find(section,node=>node.textContent==='مراجعة البيانات قبل إرسالها إلى Gemini');
+  prepare.onclick();
+  const review=find(section,node=>node.className==='gemini-report-review');
+  const content=flatten(review);
+  assert.match(content,/ملخص أدلة التقرير/);
+  assert.match(content,/2026-10-20/);
+  assert.match(content,/NDVI/);
+  assert.match(content,/المعلومات الناقصة/);
+  assert.match(content,/رطوبة منطقة الجذور/);
+  assert.match(content,/NDVI: ارتفاع 0\.100 مقارنة بـ 2026-10-15/);
+  assert.match(content,/NDMI: لا تكفي قراءتان صالحتان للمقارنة/);
+ }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
+});
+function find(root,predicate){if(predicate(root))return root;for(const child of root.children||[]){if(child&&typeof child==='object'){const found=find(child,predicate);if(found)return found;}}return null;}
