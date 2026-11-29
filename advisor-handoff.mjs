@@ -74,13 +74,14 @@ export function buildAdvisorReport(input={},now=new Date()){
  const age=report.data_quality.scene_age_days;
  const freshScene=age!==null&&age>=0&&age<=14;
  const adequateSample=!!scene&&scene.coverage_percent!==null&&scene.coverage_percent>=70&&scene.valid_pixels!==null&&scene.valid_pixels>=10;
- const cropKnown=!!report.field.crop&&!/^(غير محدد|محصول غير محدد)$/.test(report.field.crop);
- const stageKnown=!!observations.growth_stage;
+ const cropKnown=!!report.field.crop&&!unknown(report.field.crop)&&!/^(غير محدد|محصول غير محدد)$/.test(report.field.crop);
+ const stageKnown=!!observations.growth_stage&&!unknown(observations.growth_stage);
+ const indexEvidence=!!scene&&scene.indices.NDVI!==null&&scene.indices.NDMI!==null;
  const weatherEvidence=!!weather&&(weather.daily.some(row=>row.precipitation_mm!==null||row.et0_mm!==null||row.tmax_c!==null||row.tmean_c!==null)||Object.values(weather.summary).some(v=>v!==null));
  const weatherAligned=weatherEvidence&&((report.data_quality.weather_alignment?.days_before_scene||0)>0||(weather.summary.past_valid_days||0)>0);
  const soilEvidence=!!observations.soil_water_lab&&!!observations.soil_moisture;
  const irrigationEvidence=report.irrigation_logs.length>0;
- const good=freshScene&&adequateSample&&cropKnown&&stageKnown&&weatherAligned&&soilEvidence&&irrigationEvidence;
+ const good=freshScene&&adequateSample&&indexEvidence&&cropKnown&&stageKnown&&weatherAligned&&soilEvidence&&irrigationEvidence;
  const preliminary=freshScene&&adequateSample&&cropKnown;
  report.data_quality.readiness={
   level:good?'good':preliminary?'preliminary':'insufficient',
@@ -88,6 +89,7 @@ export function buildAdvisorReport(input={},now=new Date()){
   reasons:[
    ...(!freshScene?['يلزم مشهد حديث صالح زمنيًا']:[]),
    ...(!adequateSample?['يلزم تحسين تغطية العينة وعدد البكسلات الصالحة']:[]),
+   ...(!indexEvidence?['قراءات NDVI وNDMI غير مكتملة']:[]),
    ...(!cropKnown?['حدد المحصول']:[]),
    ...(!stageKnown?['حدد مرحلة نمو المحصول']:[]),
    ...(!weatherEvidence?['أضف بيانات طقس صالحة ومؤرخة']:[]),
