@@ -95,11 +95,20 @@ export function createGeminiAdvisor({getContext,getSession,endpoint,fetchImpl=gl
   const summary=element('p',(readiness.label||'حالة الجاهزية غير محددة')+' · عمر المشهد: '+(quality.scene_age_days===null||quality.scene_age_days===undefined?'غير معروف':quality.scene_age_days+' يوم'));review.append(summary);
   const scene=report.satellite,indices=scene?.indices||{};
   const valid=Object.entries(indices).filter(([,value])=>value!==null&&value!==undefined);
+  const series=[...(scene?.series||[]),...(scene?[scene]:[])].filter(row=>row?.date).sort((a,b)=>a.date.localeCompare(b.date));
+  const previous=[...series].reverse().find(row=>row.date<(scene?.date||''));
+  const trend=['NDVI','NDMI','NDRE'].map(name=>{
+   const current=indices[name],prior=previous?.indices?.[name];
+   if(typeof current!=='number'||typeof prior!=='number')return name+': لا تكفي قراءتان صالحتان للمقارنة';
+   const delta=current-prior;
+   return name+': '+(delta>0?'ارتفاع ':delta<0?'انخفاض ':'ثبات ')+Math.abs(delta).toFixed(3)+' مقارنة بـ '+previous.date;
+  });
   const evidence=[
    'تاريخ المشهد: '+(scene?.date||'غير متاح'),
    'تغطية العينة: '+(scene?.coverage_percent===null||scene?.coverage_percent===undefined?'غير متاحة':scene.coverage_percent+'%'),
    'البكسلات الصالحة: '+(scene?.valid_pixels??'غير متاح'),
    'المؤشرات المقروءة: '+(valid.length?valid.map(([name])=>name).join('، '):'لا توجد قراءات صالحة'),
+   'تغير المؤشرات عبر الزمن: '+trend.join('؛ '),
    'أيام الطقس المتاحة: '+(report.weather?.daily?.length??0),
    'سجلات الري: '+(report.irrigation_logs?.length??0),
    'مرحلة النمو: '+(report.observations?.growth_stage||'غير محددة'),
