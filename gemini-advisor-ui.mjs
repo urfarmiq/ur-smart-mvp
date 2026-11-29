@@ -62,6 +62,7 @@ export function createGeminiAdvisor({getContext,getSession,endpoint,fetchImpl=gl
  const prepare=element('button','مراجعة البيانات قبل إرسالها إلى Gemini');prepare.type='button';prepare.className='secondary';
  const previewWrap=element('div');previewWrap.hidden=true;
  const label=element('label','البيانات التي ستُرسل للمساعد');label.htmlFor=prefix+'-preview';
+ const review=element('div');review.className='gemini-report-review';review.style.cssText='margin:12px 0;padding:13px;background:#fff;border:1px solid #d5e4d8;border-radius:10px;line-height:1.8;';
  const preview=element('textarea');preview.id=prefix+'-preview';preview.className='gemini-preview';preview.readOnly=true;preview.rows=10;preview.dir='auto';preview.style.cssText='box-sizing:border-box;width:100%;font:13px/1.6 Tahoma,Arial,sans-serif;padding:10px;border:1px solid #b7ccbd;border-radius:8px;';
  const disclosure=element('p','تُستخدم مدخلات Gemini المجاني ومخرجاته لتحسين منتجات Google، وقد يراجعها أشخاص. يستبعد التقرير اسم الحقل ومعرّفاته وحدوده تلقائيًا، لكن ملاحظاتك قد تحتوي معلومات شخصية؛ احذفها من النموذج قبل تجهيز التقرير.');disclosure.style.fontSize='13px';
  const terms=element('a','شروط استخدام البيانات في Gemini');terms.href='https://ai.google.dev/gemini-api/terms';terms.target='_blank';terms.rel='noopener noreferrer';disclosure.append(' ',terms);
@@ -71,7 +72,7 @@ export function createGeminiAdvisor({getContext,getSession,endpoint,fetchImpl=gl
  const send=element('button','طلب توصية Gemini');send.type='button';send.className='primary';send.disabled=true;
  const status=element('p','جهّز التقرير للمراجعة قبل طلب التوصية.');status.className='gemini-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const result=element('div');result.className='gemini-result';result.setAttribute('aria-live','polite');
- previewWrap.append(label,preview,disclosure,consentLabel,send);section.append(title,lead,availability,refresh,prepare,previewWrap,status,result);
+ previewWrap.append(label,review,preview,disclosure,consentLabel,send);section.append(title,lead,availability,refresh,prepare,previewWrap,status,result);
  let available=false,busy=false,prepared=null,statusGeneration=0,contextGeneration=0;
  const identity=context=>String(context?.fieldId||'')+'\n'+String(context?.report?.satellite?.date||'').slice(0,10);
  const requestIsCurrent=request=>request.generation===contextGeneration&&identity(getContext())===request.identity;
@@ -87,10 +88,34 @@ export function createGeminiAdvisor({getContext,getSession,endpoint,fetchImpl=gl
   }catch{if(generation!==statusGeneration)return;available=false;availability.textContent='تعذر التحقق من جاهزية الخادم. حدّث الحالة لاحقًا؛ يمكنك مراجعة التقرير الآن.';}
   finally{clearTimeout(timeout);if(generation===statusGeneration)sync();}
  }
- function invalidate(message){contextGeneration++;prepared=null;consent.checked=false;preview.value='';previewWrap.hidden=true;result.replaceChildren();status.textContent=message;sync();}
+ function renderReview(report){
+  review.replaceChildren();
+  const heading=element('strong','ملخص أدلة التقرير قبل الإرسال');review.append(heading);
+  const quality=report.data_quality||{},readiness=quality.readiness||{};
+  const summary=element('p',(readiness.label||'حالة الجاهزية غير محددة')+' · عمر المشهد: '+(quality.scene_age_days===null||quality.scene_age_days===undefined?'غير معروف':quality.scene_age_days+' يوم'));review.append(summary);
+  const scene=report.satellite,indices=scene?.indices||{};
+  const valid=Object.entries(indices).filter(([,value])=>value!==null&&value!==undefined);
+  const evidence=[
+   'تاريخ المشهد: '+(scene?.date||'غير متاح'),
+   'تغطية العينة: '+(scene?.coverage_percent===null||scene?.coverage_percent===undefined?'غير متاحة':scene.coverage_percent+'%'),
+   'البكسلات الصالحة: '+(scene?.valid_pixels??'غير متاح'),
+   'المؤشرات المقروءة: '+(valid.length?valid.map(([name])=>name).join('، '):'لا توجد قراءات صالحة'),
+   'أيام الطقس المتاحة: '+(report.weather?.daily?.length??0),
+   'سجلات الري: '+(report.irrigation_logs?.length??0),
+   'مرحلة النمو: '+(report.observations?.growth_stage||'غير محددة'),
+   'رطوبة الجذور: '+(report.observations?.soil_moisture||'غير مسجلة')
+  ];
+  const list=element('ul');for(const item of evidence)list.append(element('li',item));review.append(list);
+  for(const [label,rows] of [['المعلومات الناقصة',quality.missing],['تنبيهات جودة البيانات',quality.warnings],['ما يلزم لاستكمال التقرير',readiness.reasons]]){
+   if(!Array.isArray(rows)||!rows.length)continue;
+   review.append(element('strong',label));const items=element('ul');for(const row of rows.slice(0,12))items.append(element('li',row));review.append(items);
+  }
+  const note=element('p','المؤشرات الفضائية تصف انعكاس الغطاء النباتي ولا تقيس وحدها رطوبة الجذور أو عناصر التربة.');note.style.fontSize='12px';review.append(note);
+ }
+ function invalidate(message){contextGeneration++;prepared=null;consent.checked=false;preview.value='';review.replaceChildren();previewWrap.hidden=true;result.replaceChildren();status.textContent=message;sync();}
  section.invalidateContext=(message='تغيّر الحقل أو المشهد. راجع تقريرًا جديدًا قبل طلب التوصية.')=>invalidate(message);
  prepare.onclick=()=>{
-  try{const context=getContext();if(!FIELD_ID.test(context?.fieldId||''))throw Error('اختر حقلًا محفوظًا في حسابك أولًا.');prepared={fieldId:context.fieldId,identity:identity(context),generation:contextGeneration,report:prepareGeminiReport(context.report)};preview.value=JSON.stringify(prepared.report,null,2);previewWrap.hidden=false;consent.checked=false;result.replaceChildren();const readiness=prepared.report.data_quality?.readiness;status.textContent=(readiness?.label||'راجع البيانات والملاحظات.')+' — '+(readiness?.reasons?.join('؛ ')||'راجع جودة البيانات وتواريخها.')+'؛ لا تسمح المنصة بجرعات كمية آلية. أعد تجهيز التقرير إذا غيّرت الحقل أو تاريخ المشهد، ثم وافق على الإرسال.';sync();}
+  try{const context=getContext();if(!FIELD_ID.test(context?.fieldId||''))throw Error('اختر حقلًا محفوظًا في حسابك أولًا.');prepared={fieldId:context.fieldId,identity:identity(context),generation:contextGeneration,report:prepareGeminiReport(context.report)};preview.value=JSON.stringify(prepared.report,null,2);previewWrap.hidden=false;consent.checked=false;result.replaceChildren();renderReview(prepared.report);const readiness=prepared.report.data_quality?.readiness;status.textContent=(readiness?.label||'راجع البيانات والملاحظات.')+' — '+(readiness?.reasons?.join('؛ ')||'راجع جودة البيانات وتواريخها.')+'؛ لا تسمح المنصة بجرعات كمية آلية. أعد تجهيز التقرير إذا غيّرت الحقل أو تاريخ المشهد، ثم وافق على الإرسال.';sync();}
   catch(error){invalidate(error.message||'تعذر تجهيز بيانات الحقل.');}
  };
  consent.onchange=sync;
