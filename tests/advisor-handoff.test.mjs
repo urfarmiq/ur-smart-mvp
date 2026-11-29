@@ -31,3 +31,14 @@ test('all 19 Sentinel-2 indicators survive advisor report preparation',()=>{
  const report=buildAdvisorReport({satellite:{date:'2026-10-23',indices:values}},now);
  assert.deepEqual(report.satellite.indices,values);
 });
+
+test('readiness is categorical and never permits unsupported quantitative recommendations',()=>{
+ const weak=buildAdvisorReport({field:{crop:'حنطة'},satellite:{date:'2026-10-23',coverage_percent:90,valid_pixels:20,indices:{NDVI:.4,NDMI:.1}}},now);
+ assert.equal(weak.data_quality.readiness.level,'preliminary');
+ assert.equal(weak.data_quality.readiness.quantitative_recommendations_allowed,false);
+ const strong=buildAdvisorReport({field:{crop:'حنطة',area_donum:4,soil:'طينية',irrigation:'تنقيط'},satellite:{date:'2026-10-23',coverage_percent:90,valid_pixels:20,indices:{NDVI:.4,NDMI:.1}},weather:{source:'MET Norway',daily:[{date:'2026-10-24',precipitation_mm:0,tmax_c:31}]},irrigationLogs:[{irrigated_at:'2026-10-24T08:00:00Z',water_depth_mm:8}],observations:{growthStage:'النمو الخضري',soilMoisture:'رطبة باعتدال',soilWaterLab:'تحليل مؤرخ: pH 7.5',observedOn:'2026-10-24'}},now);
+ assert.equal(strong.data_quality.readiness.level,'good');
+ assert.equal(strong.data_quality.readiness.quantitative_recommendations_allowed,false);
+ assert.equal(strong.data_quality.weather_alignment.days_before_scene,0);
+ assert.ok(strong.data_quality.warnings.some(x=>x.includes('لا توجد بيانات طقس تاريخية')));
+});
