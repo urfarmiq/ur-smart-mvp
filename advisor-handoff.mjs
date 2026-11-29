@@ -59,9 +59,42 @@ export function buildAdvisorReport(input={},now=new Date()){
   if(scene.indices.NDVI===null||scene.indices.NDMI===null)warnings.push('قراءة NDVI أو NDMI مفقودة؛ لا تعوّض بصفر.');
  }
  if(!weather)missing.push('بيانات الطقس المؤرخة');
- else if(!weather.daily.some(row=>row.precipitation_mm!==null||row.et0_mm!==null||row.tmax_c!==null)&&Object.values(weather.summary).every(v=>v===null))warnings.push('لا توجد قيم طقس صالحة في التقرير؛ لا تعتبر القيم المفقودة صفرًا.');
+ else {
+  const validWeather=weather.daily.filter(row=>row.precipitation_mm!==null||row.et0_mm!==null||row.tmax_c!==null||row.tmean_c!==null);
+  if(!validWeather.length&&Object.values(weather.summary).every(v=>v===null))warnings.push('لا توجد قيم طقس صالحة في التقرير؛ لا تعتبر القيم المفقودة صفرًا.');
+  if(scene?.date&&weather.daily.length){
+   const before=weather.daily.filter(row=>row.date<scene.date).length,after=weather.daily.filter(row=>row.date>scene.date).length;
+   report.data_quality.weather_alignment={days_before_scene:before,days_on_scene:weather.daily.filter(row=>row.date===scene.date).length,days_after_scene:after};
+   if(before===0)warnings.push('لا توجد بيانات طقس تاريخية قبل تاريخ المشهد؛ التوقعات اللاحقة لا تشرح الظروف التي سبقت الصورة.');
+  }
+  if(weather.summary.past_valid_days!==null&&weather.past_window_days!==null&&weather.summary.past_valid_days<weather.past_window_days)warnings.push('سجل الطقس السابق غير مكتمل؛ لا تستنتج ميزانًا مائيًا من الأيام المفقودة.');
+ }
  if(!report.irrigation_logs.length)missing.push('سجل ري مؤرخ بكمية أو مدة إن أمكن');
  if(observations.observed_on&&scene?.date&&observations.observed_on!==scene.date)warnings.push('الملاحظة الميدانية والمشهد بتاريخين مختلفين؛ اربط كل استنتاج بتاريخه.');
+ const age=report.data_quality.scene_age_days;
+ const freshScene=age!==null&&age>=0&&age<=14;
+ const adequateSample=!!scene&&scene.coverage_percent!==null&&scene.coverage_percent>=70&&scene.valid_pixels!==null&&scene.valid_pixels>=10;
+ const cropKnown=!!report.field.crop&&!/^(غير محدد|محصول غير محدد)$/.test(report.field.crop);
+ const stageKnown=!!observations.growth_stage;
+ const weatherEvidence=!!weather&&(weather.daily.some(row=>row.precipitation_mm!==null||row.et0_mm!==null||row.tmax_c!==null||row.tmean_c!==null)||Object.values(weather.summary).some(v=>v!==null));
+ const soilEvidence=!!observations.soil_water_lab&&!!observations.soil_moisture;
+ const irrigationEvidence=report.irrigation_logs.length>0;
+ const good=freshScene&&adequateSample&&cropKnown&&stageKnown&&weatherEvidence&&soilEvidence&&irrigationEvidence;
+ const preliminary=freshScene&&adequateSample&&cropKnown;
+ report.data_quality.readiness={
+  level:good?'good':preliminary?'preliminary':'insufficient',
+  label:good?'بيانات جيدة للمراجعة الزراعية':preliminary?'بيانات أولية — يلزم استكمالها':'بيانات غير كافية لتوصية مخصصة',
+  reasons:[
+   ...(!freshScene?['يلزم مشهد حديث صالح زمنيًا']:[]),
+   ...(!adequateSample?['يلزم تحسين تغطية العينة وعدد البكسلات الصالحة']:[]),
+   ...(!cropKnown?['حدد المحصول']:[]),
+   ...(!stageKnown?['حدد مرحلة نمو المحصول']:[]),
+   ...(!weatherEvidence?['أضف بيانات طقس صالحة ومؤرخة']:[]),
+   ...(!soilEvidence?['أضف رطوبة الجذور وتحليل التربة/المياه']:[]),
+   ...(!irrigationEvidence?['أضف سجل الري السابق']:[])
+  ],
+  quantitative_recommendations_allowed:false
+ };
  return report;
 }
 
