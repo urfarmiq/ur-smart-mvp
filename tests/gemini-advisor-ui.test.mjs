@@ -68,7 +68,7 @@ test('review screen summarizes dated evidence, missing inputs and index coverage
  const previousDocument=globalThis.document;globalThis.document={createElement:tag=>new Element(tag)};
  const flatten=node=>[node.textContent||'',...(node.children||[]).filter(child=>typeof child==='object').map(flatten)].join(' ');
  try{
-  const section=createGeminiAdvisor({endpoint:'https://example.workers.dev',getContext:()=>({fieldId,report}),getSession:async()=>({access_token:'test'}),fetchImpl:async()=>new Response(JSON.stringify({available:true}))});
+  const section=createGeminiAdvisor({endpoint:'https://example.workers.dev',getContext:()=>({fieldId,report:{...report,satellite:{...report.satellite,series:[{date:'2026-10-15',indices:{NDVI:.4,NDMI:.2}},{date:'2026-10-20',indices:{NDVI:.5,NDMI:null}}]}}}),getSession:async()=>({access_token:'test'}),fetchImpl:async()=>new Response(JSON.stringify({available:true}))});
   await new Promise(resolve=>setImmediate(resolve));
   const prepare=find(section,node=>node.textContent==='مراجعة البيانات قبل إرسالها إلى Gemini');
   prepare.onclick();
@@ -79,6 +79,8 @@ test('review screen summarizes dated evidence, missing inputs and index coverage
   assert.match(content,/NDVI/);
   assert.match(content,/المعلومات الناقصة/);
   assert.match(content,/رطوبة منطقة الجذور/);
+  assert.match(content,/NDVI: ارتفاع 0\.100 مقارنة بـ 2026-10-15/);
+  assert.match(content,/NDMI: لا تكفي قراءتان صالحتان للمقارنة/);
  }finally{if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;}
 });
 function find(root,predicate){if(predicate(root))return root;for(const child of root.children||[]){if(child&&typeof child==='object'){const found=find(child,predicate);if(found)return found;}}return null;}
