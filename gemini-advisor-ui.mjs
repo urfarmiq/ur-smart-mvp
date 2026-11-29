@@ -90,7 +90,7 @@ export function createGeminiAdvisor({getContext,getSession,endpoint,fetchImpl=gl
  function invalidate(message){contextGeneration++;prepared=null;consent.checked=false;preview.value='';previewWrap.hidden=true;result.replaceChildren();status.textContent=message;sync();}
  section.invalidateContext=(message='تغيّر الحقل أو المشهد. راجع تقريرًا جديدًا قبل طلب التوصية.')=>invalidate(message);
  prepare.onclick=()=>{
-  try{const context=getContext();if(!FIELD_ID.test(context?.fieldId||''))throw Error('اختر حقلًا محفوظًا في حسابك أولًا.');prepared={fieldId:context.fieldId,identity:identity(context),generation:contextGeneration,report:prepareGeminiReport(context.report)};preview.value=JSON.stringify(prepared.report,null,2);previewWrap.hidden=false;consent.checked=false;result.replaceChildren();status.textContent='راجع البيانات والملاحظات. أعد تجهيزها إذا غيّرت الحقل أو تاريخ المشهد، ثم وافق على الإرسال.';sync();}
+  try{const context=getContext();if(!FIELD_ID.test(context?.fieldId||''))throw Error('اختر حقلًا محفوظًا في حسابك أولًا.');prepared={fieldId:context.fieldId,identity:identity(context),generation:contextGeneration,report:prepareGeminiReport(context.report)};preview.value=JSON.stringify(prepared.report,null,2);previewWrap.hidden=false;consent.checked=false;result.replaceChildren();const readiness=prepared.report.data_quality?.readiness;status.textContent=(readiness?.label||'راجع البيانات والملاحظات.')+' — '+(readiness?.reasons?.join('؛ ')||'راجع جودة البيانات وتواريخها.')+'؛ لا تسمح المنصة بجرعات كمية آلية. أعد تجهيز التقرير إذا غيّرت الحقل أو تاريخ المشهد، ثم وافق على الإرسال.';sync();}
   catch(error){invalidate(error.message||'تعذر تجهيز بيانات الحقل.');}
  };
  consent.onchange=sync;
