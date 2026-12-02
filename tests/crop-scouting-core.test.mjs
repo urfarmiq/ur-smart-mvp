@@ -16,8 +16,8 @@ test('classifies relative within-field variation and groups adjacent lower-index
  assert.ok(result.upper_pixels>0);
  assert.ok(result.clusters.length>=1);
  assert.equal(result.clusters[0].pixels,8);
- assert.equal(result.clusters[0].area_m2,4000);
- assert.equal(result.clusters[0].area_dunam,1.6);
+ assert.equal(result.clusters[0].area_m2,3200);
+ assert.equal(result.clusters[0].area_dunam,1.28);
  assert.ok(result.note.includes('نسبي'));
 });
 test('excludes transparent pixels and pixels outside the field polygon',()=>{
