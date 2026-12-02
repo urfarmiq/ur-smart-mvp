@@ -41,7 +41,7 @@ export function classifyRasterZones({pixels,width,height,bounds,geometry,display
  if(validValues.length<3)return {width,height,classes,valid_pixels:validValues.length,lower_pixels:0,middle_pixels:validValues.length,upper_pixels:0,lower_percent:0,middle_percent:100,upper_percent:0,thresholds:null,clusters:[],resolution_x_m:finite(resolutionX)?resolutionX:null,resolution_y_m:finite(resolutionY)?resolutionY:null,note:'العينة المكانية صغيرة جدًا لتقسيم الحقل.'};
  const sorted=validValues.slice().sort((a,b)=>a-b),low=quantile(sorted,.2),high=quantile(sorted,.8),spread=high-low;
  let lower=0,middle=0,upper=0;
- if(spread>1e-6){
+ if(sorted[sorted.length-1]-sorted[0]>1e-6){
   for(let i=0;i<count;i++)if(classes[i]){if(values[i]<=low){classes[i]=1;lower++;}else if(values[i]>=high){classes[i]=3;upper++;}else middle++;}
  }else middle=validValues.length;
  const visited=new Uint8Array(count),queue=new Int32Array(count),clusters=[];
