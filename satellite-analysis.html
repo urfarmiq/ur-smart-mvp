@@ -94,7 +94,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d4b
 <section class="panel"><h2>مصدر البيانات وحدود تفسير المؤشرات</h2><p>يمكنك استكشاف مشاهد Sentinel-2 في <a href="https://browser.dataspace.copernicus.eu/" target="_blank" rel="noopener noreferrer">Copernicus Browser</a>. اختر موقع الحقل وتاريخ الصورة، وتحقق من الغيوم، ثم استخرج القيم الطيفية من بيانات مصححة جويًا. مجرد مشاهدة صورة ملونة لا يكفي لحساب NDVI أو NDMI.</p><p class="muted">NDVI = (NIR − Red) / (NIR + Red) ؛ NDMI = (NIR − SWIR) / (NIR + SWIR). لا يمكن استنتاج الاحتياج المائي أو جرعة السماد من هذين المؤشرين وحدهما. اختلاف المحصول ومرحلة نموه والتربة والغيوم يؤثر في التفسير.</p></section></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
-import {loadRasterImage,colorizeRaster,collectRasters,classifyRasterZones,colorizeZoneClasses} from './satellite-raster.mjs';
+import {loadRasterImage,colorizeRaster,collectRasters} from './satellite-raster.mjs';
+import {classifyRasterZones,colorizeZoneClasses} from './crop-scouting-core.mjs';
 import {satelliteResponseError,isSatellitePaymentRequired,showSatellitePayment} from './satellite-payment.mjs';
 import {attachPixelProbe} from './satellite-pixel-probe.mjs';
 import {createAdvisorHandoff} from './advisor-handoff.mjs';
