@@ -294,7 +294,7 @@ $('autoAnalyze').onclick=async()=>{
     for(let i=3;i<pixels.length;i+=4)if(pixels[i]>16)visiblePixels++;
     if(!visiblePixels)throw Error("لا توجد بكسلات صالحة داخل حدود الحقل لهذا المؤشر والتاريخ");
     const layer=L.imageOverlay(canvas.toDataURL("image/png"),bounds,{opacity:1,interactive:false});
-    if(inspect)layer.pixelSample={index,date:item.date||date,width:canvas.width,height:canvas.height,pixels:rawPixels,bounds,geometry:data.geometry,resolution_m:item.resolution_m};
+    if(inspect)layer.pixelSample={index,date:item.date||date,width:canvas.width,height:canvas.height,pixels:rawPixels,bounds,geometry:data.geometry,resolution_m:item.resolution_m,resolution_x_m:item.resolution_x_m,resolution_y_m:item.resolution_y_m};
     return layer;
    };
    const streets=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"});
@@ -310,35 +310,47 @@ $('autoAnalyze').onclick=async()=>{
    const inspectedLayers={};
    let shown=0;
    for(const key of selected){if(!indexByKey[key])continue;try{const layer=await clipToField(indexByKey[key],key,true);if(!indicatorMapIsActive(map))return;inspectedLayers[key]=layer;probeLayers.push(layer);layer.setOpacity(0.78);overlays[key+" — "+labels[key]]=layer;if(!shown++)layer.addTo(map);}catch(error){errors.set(key,error.message);}}
-   let scoutingReport=null;
-   try{
-    const ndviItem=indexByKey.NDVI;
-    if(!ndviItem)throw Error(errors.get('NDVI')||'طبقة NDVI غير متاحة');
-    const ndviLayer=inspectedLayers.NDVI||await clipToField(ndviItem,'NDVI',true);
-    const sample=ndviLayer.pixelSample;
-    scoutingReport=classifyRasterZones({pixels:sample.pixels,width:sample.width,height:sample.height,bounds:sample.bounds,geometry:sample.geometry,displayRange:ndviItem.display_range,resolutionX:ndviItem.resolution_x_m||ndviItem.resolution_m,resolutionY:ndviItem.resolution_y_m||ndviItem.resolution_m});
-    if(scoutingReport.valid_pixels>=3){
-     const zoneCanvas=document.createElement('canvas');zoneCanvas.width=sample.width;zoneCanvas.height=sample.height;
-     const zoneContext=zoneCanvas.getContext('2d');const zoneImage=zoneContext.createImageData(sample.width,sample.height);
-     zoneImage.data.set(colorizeZoneClasses(scoutingReport.classes,sample.pixels));zoneContext.putImageData(zoneImage,0,0);
-     const zoneLayer=L.imageOverlay(zoneCanvas.toDataURL('image/png'),sample.bounds,{opacity:1,interactive:false});
-     overlays['مناطق الاختلاف النسبي في NDVI']=zoneLayer;zoneLayer.addTo(map);shown++;
-    }
-   }catch(error){errors.set('تقسيم مناطق NDVI',error.message);scoutingReport=null;}
+   const scoutingReports=[];
+   for(const key of ['NDVI','NDRE','NDMI']){
+    try{
+     const item=indexByKey[key];
+     if(!item)throw Error(errors.get(key)||'طبقة المؤشر غير متاحة');
+     const layer=inspectedLayers[key]||await clipToField(item,key,true);
+     const sample=layer.pixelSample;
+     const report=classifyRasterZones({pixels:sample.pixels,width:sample.width,height:sample.height,bounds:sample.bounds,geometry:sample.geometry,displayRange:item.display_range,resolutionX:sample.resolution_x_m||sample.resolution_m,resolutionY:sample.resolution_y_m||sample.resolution_m});
+     scoutingReports.push({key,report});
+     if(report.valid_pixels>=3){
+      const zoneCanvas=document.createElement('canvas');zoneCanvas.width=sample.width;zoneCanvas.height=sample.height;
+      const zoneContext=zoneCanvas.getContext('2d');const zoneImage=zoneContext.createImageData(sample.width,sample.height);
+      zoneImage.data.set(colorizeZoneClasses(report.classes,sample.pixels));zoneContext.putImageData(zoneImage,0,0);
+      const zoneLayer=L.imageOverlay(zoneCanvas.toDataURL('image/png'),sample.bounds,{opacity:1,interactive:false});
+      overlays['مناطق الاختلاف النسبي — '+key]=zoneLayer;
+      if(!shown++){zoneLayer.addTo(map);}
+     }
+    }catch(error){errors.set('تقسيم مناطق '+key,error.message);}
+   }
    if(!shown&&satellite)satellite.addTo(map);
    L.control.layers({"صورة فضائية مرجعية (Esri)":esriImagery,"خريطة الشوارع":streets},{...(satellite?{"مشهد Sentinel‑2 الحديث":satellite}:{}),...overlays},{collapsed:mapHost.clientWidth<600,position:"topright"}).addTo(map);
    boundary.bringToFront();map.fitBounds(boundary.getBounds(),{padding:[28,28],maxZoom:17});
    const legend=document.createElement("div");legend.className="map-legend";legend.innerHTML="<span>قيمة أقل</span><i></i><span>قيمة أعلى · الرمادي = قيمة طيفية غير صالحة</span>";mapArea.append(legend);
-   if(scoutingReport){
+   if(scoutingReports.length){
     const zoneSummary=document.createElement('section');zoneSummary.className='result';
-    const zoneTitle=document.createElement('h4');zoneTitle.textContent='🧭 الاستكشاف المكاني لمناطق الحقل';
-    const zoneText=document.createElement('p');
-    if(scoutingReport.valid_pixels>=3)zoneText.textContent='من البكسلات الصالحة داخل حدود الحقل: '+scoutingReport.lower_percent.toFixed(1)+'% ضمن الشريحة الأقل نسبيًا من NDVI، و'+scoutingReport.middle_percent.toFixed(1)+'% ضمن الوسط، و'+scoutingReport.upper_percent.toFixed(1)+'% ضمن الشريحة الأعلى. هذا تقسيم نسبي لتباين الحقل وليس حكمًا مطلقًا على صحة المحصول.';
-    else zoneText.textContent=scoutingReport.note+' لا تُعرض نسب أو تجمعات عند نقص العينة.';
-    const clusterText=document.createElement('p');clusterText.textContent=scoutingReport.valid_pixels<3?'يلزم توفر ثلاث بكسلات صالحة على الأقل لبدء تقسيم المناطق.':scoutingReport.clusters.length?'عدد التجمعات المتجاورة ذات NDVI الأقل نسبيًا: '+scoutingReport.clusters.length+'. أكبر تجمع مساحته التقديرية '+scoutingReport.clusters[0].area_dunam.toFixed(2)+' دونم.':'لم تُرصد تجمعات متجاورة كبيرة بما يكفي وفق معيار هذه النسخة؛ هذا لا ينفي وجود مشكلة ميدانية.';
-    const zoneLegend=document.createElement('p');zoneLegend.textContent='دليل الألوان: الأحمر = NDVI أقل نسبيًا؛ الأصفر = متوسط توزيع الحقل؛ الأخضر = أعلى نسبيًا.';
-    const zoneCaveat=document.createElement('p');zoneCaveat.className='muted';zoneCaveat.textContent='المساحات تقديرية من شبكة الصورة وحدودها الجغرافية، وتتأثر بدقة Sentinel‑2 (10–20م) وترميز الصورة. افحص المناطق الأقل ميدانيًا؛ لا يمكن من NDVI وحده إثبات أعشاب أو مرض أو نقص ماء أو سماد.';
-    zoneSummary.append(zoneTitle,zoneText,clusterText,zoneLegend,zoneCaveat);mapArea.append(zoneSummary);
+    const zoneTitle=document.createElement('h4');zoneTitle.textContent='🧭 الاستكشاف المكاني متعدد المؤشرات';
+    const intro=document.createElement('p');intro.textContent='تقسيم نسبي مستقل لكل مؤشر ضمن الحقل نفسه. الأحمر = الشريحة الأقل نسبيًا، الأصفر = الوسط، الأخضر = الشريحة الأعلى نسبيًا.';
+    zoneSummary.append(zoneTitle,intro);
+    const names={NDVI:'الغطاء النباتي',NDRE:'الحافة الحمراء/استجابة الكلوروفيل',NDMI:'رطوبة الغطاء النباتي'};
+    for(const entry of scoutingReports){
+     const {key,report}=entry;
+     const line=document.createElement('p');
+     if(report.valid_pixels<3)line.textContent=key+' — '+report.note;
+     else{
+      const largest=report.clusters[0];
+      line.textContent=names[key]+': أقل نسبيًا '+report.lower_percent.toFixed(1)+'%، وسط '+report.middle_percent.toFixed(1)+'%، أعلى نسبيًا '+report.upper_percent.toFixed(1)+'%.'+(largest?' أكبر تجمع منخفض نسبيًا: '+largest.area_dunam.toFixed(2)+' دونم تقريبًا.':' لا توجد تجمعات منخفضة متجاورة بالحجم الأدنى المعتمد.');
+     }
+     zoneSummary.append(line);
+    }
+    const zoneCaveat=document.createElement('p');zoneCaveat.className='muted';zoneCaveat.textContent='هذه المؤشرات لا تستخدم حدودًا تشخيصية مطلقة، وتختلف دقتها المكانية (NDVI غالبًا 10م، وNDRE وNDMI نحو 20م في هذا الإعداد). المساحات تقريبية من شبكة الصورة. لا تثبت البقع وجود أعشاب أو مرض أو نقص ماء أو سماد؛ افحصها ميدانيًا قبل أي قرار.';
+    zoneSummary.append(zoneCaveat);mapArea.append(zoneSummary);
    }
    if(!shown&&!satellite){const empty=document.createElement("p");empty.className="notice";empty.textContent="لم تظهر أي صورة Sentinel‑2 أو مؤشر صالح لهذا التاريخ؛ المعروض خلفية Esri المرجعية فقط. اختر تاريخًا آخر ثم أعد المحاولة.";mapArea.append(empty);}
    if(errors.size){const warning=document.createElement("p");warning.className="notice";warning.textContent=(shown||satellite?"تعذر عرض بعض الطبقات؛ بقيت الطبقات المتاحة ظاهرة. ":"تفاصيل تعذر الصور: ")+[...errors.entries()].map(([key,message])=>(key||"صورة القمر")+": "+message).join("؛ ");mapArea.append(warning);}
