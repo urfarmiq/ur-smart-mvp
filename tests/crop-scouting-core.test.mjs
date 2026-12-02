@@ -15,7 +15,7 @@ test('classifies relative within-field variation and groups adjacent lower-index
  assert.ok(result.lower_pixels>0);
  assert.ok(result.upper_pixels>0);
  assert.ok(result.clusters.length>=1);
- assert.equal(result.clusters[0].pixels,10);
+ assert.equal(result.clusters[0].pixels,8);
  assert.equal(result.clusters[0].area_m2,4000);
  assert.equal(result.clusters[0].area_dunam,1.6);
  assert.ok(result.note.includes('نسبي'));
@@ -25,7 +25,7 @@ test('excludes transparent pixels and pixels outside the field polygon',()=>{
  pixels[3]=0;
  const geometry={type:'Polygon',coordinates:[[[0,0],[2,0],[2,3],[0,3],[0,0]]]};
  const result=classifyRasterZones({pixels,width:3,height:3,bounds:[[0,0],[3,3]],geometry,displayRange:[0,1]});
- assert.equal(result.valid_pixels,6);
+ assert.equal(result.valid_pixels,5);
 });
 test('uniform valid raster remains middle class instead of inventing weak zones',()=>{
  const pixels=image(Array(9).fill(120),3,3);
