@@ -51,7 +51,7 @@ def route_request(route):
             route.fulfill(status=403,json={'code':'SATELLITE_PAYMENT_REQUIRED','message':'Satellite payment required'});return
         if payload.get('action')=='imagery':
             if payload.get('map_index')=='NDRE':route.fulfill(status=502,json={'error':'Fixture unavailable NDRE'});return
-            image_response={'image':IMAGE,'bounds':[[33,44],[33.01,44.01]],'index':payload.get('map_index'),'date':payload.get('map_date'),'resolution_m':20}
+            image_response={'image':IMAGE,'bounds':[[33,44],[33.01,44.01]],'index':payload.get('map_index'),'date':payload.get('map_date'),'resolution_m':20,'resolution_x_m':20,'resolution_y_m':20,'display_range':{'NDVI':[-.2,.8],'NDMI':[-.5,.5],'NDRE':[-.2,.8]}.get(payload.get('map_index'))}
             if DEFER_NEXT_IMAGE['value']:
                 DEFER_NEXT_IMAGE['value']=False;DEFER_NEXT_IMAGE['pending'].append((route,image_response));return
             route.fulfill(json=image_response);return
@@ -136,6 +136,8 @@ with sync_playwright() as p:
         page.wait_for_selector('#urFieldIndicatorMap img.leaflet-image-layer')
         page.wait_for_function("document.querySelector('#autoResult').textContent.includes('Fixture unavailable NDRE')")
         assert page.locator('.ag-preview img.leaflet-image-layer').count()==2
+        assert page.locator('#urFieldIndicatorMap .leaflet-control-layers-overlays label').filter(has_text='مناطق الاختلاف النسبي — NDVI').count()==1
+        assert page.get_by_text('الاستكشاف المكاني متعدد المؤشرات').count()==1
         check_probe(page,'#urFieldIndicatorMap',mobile)
         page.get_by_role('button',name='↻ تحديث صورة القمر وطبقات المؤشرات').click()
         page.wait_for_selector('#urFieldIndicatorMap img.leaflet-image-layer')

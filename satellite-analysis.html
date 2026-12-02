@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174d32"><title>التحليل الفضائي | UR Smart</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174d32"><title>الاستكشاف والتحليل الذكي للمحاصيل | UR Smart</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>body,button,input,select,textarea{font-family:"IBM Plex Sans Arabic",Inter,Tahoma,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#203c2d;font:16px/1.8 "IBM Plex Sans Arabic",Inter,Tahoma,Arial,sans-serif}input,select,button{font-family:inherit}header{background:#174d32;color:white;padding:16px 5%}header a{color:white;text-decoration:none;font-weight:700}main{max-width:1500px;margin:25px auto;padding:0 16px}h1,h2{color:#174d32}.muted{color:#60766a;font-size:14px}.panel{background:white;border:1px solid #dce8df;border-radius:15px;padding:22px;margin:17px 0;box-shadow:0 3px 15px #153b2210}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:700;margin:9px 0 4px}input,select,button{font:inherit;border-radius:9px;padding:11px;width:100%}input,select{border:1px solid #c7d8cb}button{background:#176b45;color:white;border:0;cursor:pointer;margin:9px 0}button.secondary{background:#e5f2e8;color:#14583b}.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.index-table td,.index-table th{padding:9px 7px;border-bottom:1px solid #dce8df;text-align:right}.map-card{background:#fff;border:1px solid #dce8df;border-radius:12px;padding:12px}.map-card img{width:100%;height:auto;display:block;border-radius:8px;background:#edf5ef}.map-card a{display:inline-block;margin-top:8px}.image-viewer{position:fixed;inset:0;z-index:9999;background:#10231eeF;display:flex;align-items:center;justify-content:center;padding:16px}.image-viewer[hidden]{display:none}.image-viewer img{max-width:100%;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);object-fit:contain;background:#fff;border-radius:10px}.image-viewer button{position:absolute;top:12px;left:12px;width:auto;background:#fff;color:#174d32}.legend{height:12px;border-radius:99px;background:linear-gradient(90deg,#d55a37,#e7cb59,#4e9b60);margin:8px 0}.result{background:#edf5ef;border-radius:10px;padding:15px;margin-top:14px;overflow-wrap:anywhere}.notice{border-right:4px solid #bb8c2c;background:#fff9e8;padding:12px;border-radius:8px}a{color:#176b45}#status{padding:10px;background:#edf5ef;border-radius:8px}output{font-weight:bold}@media(max-width:640px){.grid,.map-grid{grid-template-columns:1fr}.panel{padding:16px}}@media print{header,.notice,button,details,section.panel:not(:has(#autoResult)),h1,main>.muted{display:none!important}body{background:white}main{margin:0;max-width:none}.panel{box-shadow:none;border:0}#autoResult{background:white;color:black}} @media(max-width:640px){.field-map{height:360px}}.field-map-wrap{margin-top:14px}.field-map{height:440px;width:100%;border-radius:12px;overflow:hidden;border:1px solid #c8dacf;background:#eaf1ed;direction:ltr}.map-note{margin-bottom:6px}.map-legend{display:flex;align-items:center;gap:10px;margin:10px 0;color:#60766a;font-size:13px}.map-legend i{display:block;flex:1;height:12px;border-radius:99px;background:linear-gradient(90deg,hsl(0 62% 42%),hsl(60 62% 42%),hsl(120 62% 42%))} .field-map{height:440px;width:100%;border-radius:12px;overflow:hidden;border:1px solid #c8dacf;background:#eaf1ed;direction:ltr}.field-map-wrap{margin-top:12px}.map-legend{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px;color:#60766a}.map-legend i{display:block;flex:1;height:12px;border-radius:99px;background:linear-gradient(90deg,hsl(0 62% 42%),hsl(60 62% 42%),hsl(120 62% 42%))}.map-note{margin:7px 0}@media(max-width:640px){.field-map{height:360px}}
 .ag-dashboard{display:grid;gap:16px;margin:16px 0}.ag-dashboard h3,.ag-dashboard h4{margin:0 0 10px;color:#173d2b}.ag-map-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(250px,1fr);gap:14px;align-items:start}.ag-map-main,.ag-preview-card,.ag-summary,.ag-advice{background:#fff;border:1px solid #dce8df;border-radius:14px;padding:12px}.ag-map-main{min-width:0}.ag-preview-grid{display:grid;gap:10px}.ag-preview-card{padding:10px}.ag-preview-card strong{display:block;font-size:14px;margin-bottom:7px}.ag-preview{position:relative;width:100%;aspect-ratio:1.42/1;overflow:hidden;border-radius:9px;background:#e8efe9;direction:ltr}/* Leaflet owns positioning and sizing of tiles and image overlays inside previews. */.ag-preview-empty{display:grid;place-items:center;height:100%;font-size:13px;color:#60766a;direction:rtl}.ag-legend{height:8px;border-radius:10px;background:linear-gradient(90deg,#d83f32,#f1d64a,#11a35a);margin-top:7px}.ag-legend[data-index="NDMI"]{background:linear-gradient(90deg,#e34c3c,#f2d84a,#176cf1)}.ag-scale{display:flex;justify-content:space-between;font-size:11px;color:#60766a}.ag-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.ag-metric{border:1px solid #e1e9e3;border-radius:12px;padding:12px;background:#f9fbf9;min-width:0}.ag-metric small{display:block;color:#65786c;line-height:1.35}.ag-metric strong{display:block;font:700 23px/1.4 Inter,"IBM Plex Sans Arabic",sans-serif;color:#172b20;direction:ltr;text-align:right}.ag-metric em{display:block;font-style:normal;color:#6c7e72;font-size:11px}.ag-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ag-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}.ag-summary dl div{padding:6px 2px;border-bottom:1px solid #edf1ee}.ag-summary dt{color:#60766a}.ag-summary dd{margin:0;font-weight:600}.ag-dashboard-intro{margin:0;color:#60766a}.ag-dashboard-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.ag-unavailable{font-size:13px!important;color:#8b6b24!important;direction:rtl!important;text-align:right!important;font-family:inherit!important}.ag-dashboard .result{margin:0}
@@ -86,8 +86,8 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d4b
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="./pwa.css">
 <script type="module" src="./pwa-client.mjs"></script>
-</head><body><header><a href="./index.html">🌱 أور الزراعية</a><a href="./dashboard.html" style="float:left">لوحة المزارع ↩</a></header><main><h1>🛰️ التحليل الفضائي للحقول</h1><p class="muted">تحليل 19 مؤشرًا طيفيًا من Sentinel‑2، بما فيها مؤشرات الحافة الحمراء والكلوروفيل، ومقارنة تاريخية وخرائط تفاعلية داخل حدود الحقل.</p>
-<div class="notice" id="satellitePaymentNotice"><strong>إتاحة التحليل الفضائي</strong><p>تتطلب الخدمة تسجيل الدخول وامتلاك الحقل وحفظ حدوده. قد يتطلب التحليل تفعيلًا للحقل بحسب إعدادات الخدمة؛ إذا ظهر طلب التفعيل فستجد خطوات المتابعة داخل المنصة. كما قد تتأثر المشاهد المتاحة بالغيوم وتغطية الأقمار وحصص مزود البيانات.</p></div>
+</head><body><header><a href="./index.html">🌱 أور الزراعية</a><a href="./dashboard.html" style="float:left">لوحة المزارع ↩</a></header><main><h1>🛰️ نظام الاستكشاف والتحليل الذكي للمحاصيل</h1><p class="muted">استكشف صحة الغطاء النباتي ومؤشرات NDVI وNDRE وNDMI، واكتشف مناطق الاختلاف المكاني داخل الحقل من صور Sentinel‑2، دون الحاجة إلى درون.</p>
+<div class="notice" id="satellitePaymentNotice"><strong>إتاحة التحليل الفضائي</strong><p>التحليل الفضائي متاح مجانًا خلال مرحلة الإطلاق بعد تسجيل الدخول واختيار حقل تملكه وحفظ حدوده. تبقى الخدمة خاضعة لحصص Copernicus وتوفر المشاهد والغيوم؛ لا نضمن صورة جديدة يوميًا.</p></div>
 <div class="notice"><strong>تنبيه علمي:</strong> خدمة Sentinel-2 متصلة بالفعل. تعرض المنصة نتائج الرصد عند نجاح الطلب، مع تاريخ المشهد وجودة العينة وحدود التفسير العلمي.</div>
 <section class="panel"><h2>1. اختر الحقل</h2><div id="status">جارٍ التحقق من تسجيل الدخول...</div><label for="field">الحقول المحفوظة</label><select id="field"><option value="">اختر حقلًا</option></select><button id="refresh" class="secondary">↻ تحديث حقولي</button><div id="boundary" class="result">اختر حقلًا لعرض المساحة وحدوده المحفوظة.</div><a href="./field-map.html">فتح خريطة الحدود ←</a></section>
 <section class="panel"><h2>2. تحليل تلقائي من الأقمار الصناعية</h2><p class="muted">اختر حقلًا محفوظًا لتحليل أحدث مشهد صالح من Sentinel‑2. إذا لم يظهر مشهد خالٍ من الغيوم خلال 65 يومًا، يوسّع البحث تلقائيًا حتى 180 يومًا ويعرض تاريخ المشهد بوضوح.</p><button id="autoAnalyze">🛰️ تحليل الحقل تلقائيًا</button><details><summary style="cursor:pointer;color:#176b45">🔎 أدوات تشخيص الاتصال (عند الحاجة)</summary><button id="testConnection" class="secondary">فحص الاتصال التفصيلي</button><div id="connectionResult" class="result" aria-live="polite">فحص الاتصال يفصل بين مشكلة CORS وطلبات POST.</div></details><div id="autoResult" class="result" aria-live="polite">جاهز لطلب تحليل فعلي من Sentinel-2. اختر حقلًا واضغط زر التحليل.</div></section>
@@ -95,6 +95,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d4b
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module">
 import {loadRasterImage,colorizeRaster,collectRasters} from './satellite-raster.mjs';
+import {classifyRasterZones,colorizeZoneClasses} from './crop-scouting-core.mjs';
 import {satelliteResponseError,isSatellitePaymentRequired,showSatellitePayment} from './satellite-payment.mjs';
 import {attachPixelProbe} from './satellite-pixel-probe.mjs';
 import {createAdvisorHandoff} from './advisor-handoff.mjs';
@@ -293,7 +294,7 @@ $('autoAnalyze').onclick=async()=>{
     for(let i=3;i<pixels.length;i+=4)if(pixels[i]>16)visiblePixels++;
     if(!visiblePixels)throw Error("لا توجد بكسلات صالحة داخل حدود الحقل لهذا المؤشر والتاريخ");
     const layer=L.imageOverlay(canvas.toDataURL("image/png"),bounds,{opacity:1,interactive:false});
-    if(inspect)layer.pixelSample={index,date:item.date||date,width:canvas.width,height:canvas.height,pixels:rawPixels,bounds,geometry:data.geometry,resolution_m:item.resolution_m};
+    if(inspect)layer.pixelSample={index,date:item.date||date,width:canvas.width,height:canvas.height,pixels:rawPixels,bounds,geometry:data.geometry,resolution_m:item.resolution_m,resolution_x_m:item.resolution_x_m,resolution_y_m:item.resolution_y_m};
     return layer;
    };
    const streets=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"});
@@ -306,12 +307,51 @@ $('autoAnalyze').onclick=async()=>{
 
    const labels={NDVI:"الغطاء النباتي",NDMI:"رطوبة الغطاء النباتي",SAVI:"الغطاء مع تقليل أثر التربة",OSAVI:"الغطاء مع تصحيح التربة",MSAVI2:"الغطاء مع تقليل أثر التربة (MSAVI2)",EVI:"الغطاء النباتي المحسّن",GNDVI:"الغطاء باستخدام الأخضر",NDRE:"حافة الأحمر",MNDWI:"المياه السطحية",NBR:"الحرق/الاضطراب النباتي",MSI:"نسبة SWIR إلى NIR",CIgreen:"مؤشر الكلوروفيل الأخضر",NDRE2:"حافة أحمر بديلة (B8A/B06)",NDRE3:"حافة أحمر بديلة (B8A/B07)",CIrededge:"كلوروفيل حافة الأحمر",NIRv:"انعكاس NIR الموزون بـNDVI",MTCI:"مؤشر الكلوروفيل الثلاثي",IRECI:"مؤشر الكلوروفيل المحسّن",REIP:"موضع الحافة الحمراء التقريبي"};
    const overlays={};
+   const inspectedLayers={};
    let shown=0;
-   for(const key of selected){if(!indexByKey[key])continue;try{const layer=await clipToField(indexByKey[key],key,true);if(!indicatorMapIsActive(map))return;probeLayers.push(layer);layer.setOpacity(0.78);overlays[key+" — "+labels[key]]=layer;if(!shown++)layer.addTo(map);}catch(error){errors.set(key,error.message);}}
+   for(const key of selected){if(!indexByKey[key])continue;try{const layer=await clipToField(indexByKey[key],key,true);if(!indicatorMapIsActive(map))return;inspectedLayers[key]=layer;probeLayers.push(layer);layer.setOpacity(0.78);overlays[key+" — "+labels[key]]=layer;if(!shown++)layer.addTo(map);}catch(error){errors.set(key,error.message);}}
+   const scoutingReports=[];
+   for(const key of ['NDVI','NDRE','NDMI']){
+    try{
+     const item=indexByKey[key];
+     if(!item)throw Error(errors.get(key)||'طبقة المؤشر غير متاحة');
+     const layer=inspectedLayers[key]||await clipToField(item,key,true);
+     const sample=layer.pixelSample;
+     const report=classifyRasterZones({pixels:sample.pixels,width:sample.width,height:sample.height,bounds:sample.bounds,geometry:sample.geometry,displayRange:item.display_range,resolutionX:sample.resolution_x_m||sample.resolution_m,resolutionY:sample.resolution_y_m||sample.resolution_m});
+     scoutingReports.push({key,report});
+     if(report.valid_pixels>=3){
+      const zoneCanvas=document.createElement('canvas');zoneCanvas.width=sample.width;zoneCanvas.height=sample.height;
+      const zoneContext=zoneCanvas.getContext('2d');const zoneImage=zoneContext.createImageData(sample.width,sample.height);
+      zoneImage.data.set(colorizeZoneClasses(report.classes,sample.pixels));zoneContext.putImageData(zoneImage,0,0);
+      const zoneLayer=L.imageOverlay(zoneCanvas.toDataURL('image/png'),sample.bounds,{opacity:1,interactive:false});
+      overlays['مناطق الاختلاف النسبي — '+key]=zoneLayer;
+      if(!shown++){zoneLayer.addTo(map);}
+     }
+    }catch(error){errors.set('تقسيم مناطق '+key,error.message);}
+   }
    if(!shown&&satellite)satellite.addTo(map);
    L.control.layers({"صورة فضائية مرجعية (Esri)":esriImagery,"خريطة الشوارع":streets},{...(satellite?{"مشهد Sentinel‑2 الحديث":satellite}:{}),...overlays},{collapsed:mapHost.clientWidth<600,position:"topright"}).addTo(map);
    boundary.bringToFront();map.fitBounds(boundary.getBounds(),{padding:[28,28],maxZoom:17});
    const legend=document.createElement("div");legend.className="map-legend";legend.innerHTML="<span>قيمة أقل</span><i></i><span>قيمة أعلى · الرمادي = قيمة طيفية غير صالحة</span>";mapArea.append(legend);
+   if(scoutingReports.length){
+    const zoneSummary=document.createElement('section');zoneSummary.className='result';
+    const zoneTitle=document.createElement('h4');zoneTitle.textContent='🧭 الاستكشاف المكاني متعدد المؤشرات';
+    const intro=document.createElement('p');intro.textContent='تقسيم نسبي مستقل لكل مؤشر ضمن الحقل نفسه. الأحمر = الشريحة الأقل نسبيًا، الأصفر = الوسط، الأخضر = الشريحة الأعلى نسبيًا.';
+    zoneSummary.append(zoneTitle,intro);
+    const names={NDVI:'الغطاء النباتي',NDRE:'الحافة الحمراء/استجابة الكلوروفيل',NDMI:'رطوبة الغطاء النباتي'};
+    for(const entry of scoutingReports){
+     const {key,report}=entry;
+     const line=document.createElement('p');
+     if(report.valid_pixels<3)line.textContent=key+' — '+report.note;
+     else{
+      const largest=report.clusters[0];
+      line.textContent=names[key]+': أقل نسبيًا '+report.lower_percent.toFixed(1)+'%، وسط '+report.middle_percent.toFixed(1)+'%، أعلى نسبيًا '+report.upper_percent.toFixed(1)+'%.'+(largest?' أكبر تجمع منخفض نسبيًا: '+largest.area_dunam.toFixed(2)+' دونم تقريبًا.':' لا توجد تجمعات منخفضة متجاورة بالحجم الأدنى المعتمد.');
+     }
+     zoneSummary.append(line);
+    }
+    const zoneCaveat=document.createElement('p');zoneCaveat.className='muted';zoneCaveat.textContent='هذه المؤشرات لا تستخدم حدودًا تشخيصية مطلقة، وتختلف دقتها المكانية (NDVI غالبًا 10م، وNDRE وNDMI نحو 20م في هذا الإعداد). المساحات تقريبية من شبكة الصورة. لا تثبت البقع وجود أعشاب أو مرض أو نقص ماء أو سماد؛ افحصها ميدانيًا قبل أي قرار.';
+    zoneSummary.append(zoneCaveat);mapArea.append(zoneSummary);
+   }
    if(!shown&&!satellite){const empty=document.createElement("p");empty.className="notice";empty.textContent="لم تظهر أي صورة Sentinel‑2 أو مؤشر صالح لهذا التاريخ؛ المعروض خلفية Esri المرجعية فقط. اختر تاريخًا آخر ثم أعد المحاولة.";mapArea.append(empty);}
    if(errors.size){const warning=document.createElement("p");warning.className="notice";warning.textContent=(shown||satellite?"تعذر عرض بعض الطبقات؛ بقيت الطبقات المتاحة ظاهرة. ":"تفاصيل تعذر الصور: ")+[...errors.entries()].map(([key,message])=>(key||"صورة القمر")+": "+message).join("؛ ");mapArea.append(warning);}
    scheduleIndicatorSize(map);mapButton.textContent="↻ تحديث صورة القمر وطبقات المؤشرات";
