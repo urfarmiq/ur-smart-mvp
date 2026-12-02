@@ -21,12 +21,12 @@ test('classifies relative within-field variation and groups adjacent lower-index
  assert.ok(result.note.includes('نسبي'));
 });
 test('separates a repeated lower-value group from a smaller upper-value group when quantiles tie',()=>{
- const pixels=image([...Array(12).fill(0),...Array(4).fill(255)],4,4);
+ const pixels=image([...Array(13).fill(0),...Array(3).fill(255)],4,4);
  const result=classifyRasterZones({pixels,width:4,height:4,bounds:[[0,0],[4,4]],geometry:square,displayRange:[-.2,.8]});
- assert.equal(result.lower_pixels,12);
- assert.equal(result.upper_pixels,4);
+ assert.equal(result.lower_pixels,13);
+ assert.equal(result.upper_pixels,3);
  assert.equal(result.middle_pixels,0);
- assert.equal(result.clusters[0].pixels,12);
+ assert.equal(result.clusters[0].pixels,13);
 });
 test('excludes transparent pixels and pixels outside the field polygon',()=>{
  const pixels=image([0,0,0,0,0,0,0,0,0],3,3);
