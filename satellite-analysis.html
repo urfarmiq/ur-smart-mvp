@@ -332,10 +332,13 @@ $('autoAnalyze').onclick=async()=>{
    if(scoutingReport){
     const zoneSummary=document.createElement('section');zoneSummary.className='result';
     const zoneTitle=document.createElement('h4');zoneTitle.textContent='🧭 الاستكشاف المكاني لمناطق الحقل';
-    const zoneText=document.createElement('p');zoneText.textContent='من البكسلات الصالحة داخل حدود الحقل: '+scoutingReport.lower_percent.toFixed(1)+'% ضمن الشريحة الأقل نسبيًا من NDVI، و'+scoutingReport.middle_percent.toFixed(1)+'% ضمن الوسط، و'+scoutingReport.upper_percent.toFixed(1)+'% ضمن الشريحة الأعلى. هذا تقسيم نسبي لتباين الحقل وليس حكمًا مطلقًا على صحة المحصول.';
-    const clusterText=document.createElement('p');clusterText.textContent=scoutingReport.clusters.length?'عدد التجمعات المتجاورة ذات NDVI الأقل نسبيًا: '+scoutingReport.clusters.length+'. أكبر تجمع مساحته التقديرية '+scoutingReport.clusters[0].area_dunam.toFixed(2)+' دونم.':'لم تُرصد تجمعات متجاورة كبيرة بما يكفي وفق معيار هذه النسخة؛ هذا لا ينفي وجود مشكلة ميدانية.';
+    const zoneText=document.createElement('p');
+    if(scoutingReport.valid_pixels>=3)zoneText.textContent='من البكسلات الصالحة داخل حدود الحقل: '+scoutingReport.lower_percent.toFixed(1)+'% ضمن الشريحة الأقل نسبيًا من NDVI، و'+scoutingReport.middle_percent.toFixed(1)+'% ضمن الوسط، و'+scoutingReport.upper_percent.toFixed(1)+'% ضمن الشريحة الأعلى. هذا تقسيم نسبي لتباين الحقل وليس حكمًا مطلقًا على صحة المحصول.';
+    else zoneText.textContent=scoutingReport.note+' لا تُعرض نسب أو تجمعات عند نقص العينة.';
+    const clusterText=document.createElement('p');clusterText.textContent=scoutingReport.valid_pixels<3?'يلزم توفر ثلاث بكسلات صالحة على الأقل لبدء تقسيم المناطق.':scoutingReport.clusters.length?'عدد التجمعات المتجاورة ذات NDVI الأقل نسبيًا: '+scoutingReport.clusters.length+'. أكبر تجمع مساحته التقديرية '+scoutingReport.clusters[0].area_dunam.toFixed(2)+' دونم.':'لم تُرصد تجمعات متجاورة كبيرة بما يكفي وفق معيار هذه النسخة؛ هذا لا ينفي وجود مشكلة ميدانية.';
+    const zoneLegend=document.createElement('p');zoneLegend.textContent='دليل الألوان: الأحمر = NDVI أقل نسبيًا؛ الأصفر = متوسط توزيع الحقل؛ الأخضر = أعلى نسبيًا.';
     const zoneCaveat=document.createElement('p');zoneCaveat.className='muted';zoneCaveat.textContent='المساحات تقديرية من شبكة الصورة وحدودها الجغرافية، وتتأثر بدقة Sentinel‑2 (10–20م) وترميز الصورة. افحص المناطق الأقل ميدانيًا؛ لا يمكن من NDVI وحده إثبات أعشاب أو مرض أو نقص ماء أو سماد.';
-    zoneSummary.append(zoneTitle,zoneText,clusterText,zoneCaveat);mapArea.append(zoneSummary);
+    zoneSummary.append(zoneTitle,zoneText,clusterText,zoneLegend,zoneCaveat);mapArea.append(zoneSummary);
    }
    if(!shown&&!satellite){const empty=document.createElement("p");empty.className="notice";empty.textContent="لم تظهر أي صورة Sentinel‑2 أو مؤشر صالح لهذا التاريخ؛ المعروض خلفية Esri المرجعية فقط. اختر تاريخًا آخر ثم أعد المحاولة.";mapArea.append(empty);}
    if(errors.size){const warning=document.createElement("p");warning.className="notice";warning.textContent=(shown||satellite?"تعذر عرض بعض الطبقات؛ بقيت الطبقات المتاحة ظاهرة. ":"تفاصيل تعذر الصور: ")+[...errors.entries()].map(([key,message])=>(key||"صورة القمر")+": "+message).join("؛ ");mapArea.append(warning);}
