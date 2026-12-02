@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {classifyRasterZones,colorizeZoneClasses} from '../satellite-raster.mjs';
+import {classifyRasterZones,colorizeZoneClasses} from '../crop-scouting-core.mjs';
 
 const square={type:'Polygon',coordinates:[[[0,0],[4,0],[4,4],[0,4],[0,0]]]};
 function image(values,width,height){
