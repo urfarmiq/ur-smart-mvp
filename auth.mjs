@@ -37,7 +37,7 @@ async function authenticate(){
  }catch{say('الاتصال بالإنترنت غير مستقر أو الخدمة مشغولة. تأكد من الإنترنت ثم حاول مرة ثانية.');}
  finally{password.value='';confirmPassword.value='';setBusy(false);}
 }
-form.addEventListener('submit',event=>{event.preventDefault();void authenticate();});
+form.addEventListener('submit',event=>{event.preventDefault();return authenticate();});
 $('loginMode').addEventListener('click',()=>setMode(false));$('signupMode').addEventListener('click',()=>setMode(true));
 $('togglePassword').addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';confirmPassword.type=visible?'text':'password';$('togglePassword').textContent=visible?'إخفاء':'إظهار';$('togglePassword').setAttribute('aria-pressed',String(visible));});
 $('logout').addEventListener('click',async()=>{if(busy)return;setBusy(true);say('جارٍ تسجيل الخروج من هذا الجهاز...');try{const {error}=await withDeadline(supabase.auth.signOut());say(error?'تعذر تسجيل الخروج. حاول مرة ثانية.':'تم تسجيل الخروج.');}catch{say('تعذر الاتصال بالخدمة. حاول مرة ثانية.');}finally{password.value='';confirmPassword.value='';setBusy(false);}});
