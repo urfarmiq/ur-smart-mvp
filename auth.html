@@ -1,76 +1,35 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src https://ynsmhtsktbubxfhsekjq.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests; worker-src 'self'; manifest-src 'self'">
-<title>حساب المزارع | UR Smart</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>body,button,input,select,textarea{font-family:"IBM Plex Sans Arabic",Inter,Tahoma,Arial,sans-serif}
-body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,Arial,sans-serif;background:#f1f7f2;margin:0;padding:20px;color:#173b2b}
-main{max-width:420px;margin:35px auto;background:white;padding:24px;border-radius:16px}
-h1{color:#187044}
-input,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:8px;font-size:16px}
-input{border:1px solid #bbb}
-button{background:#187044;color:white;border:0;cursor:pointer}
-.secondary{background:#e6efe8;color:#187044}
-#msg{line-height:1.8;overflow-wrap:anywhere}
-
-:root{--ur-forest:#123d2d;--ur-green:#176d4a;--ur-gold:#e7c17a;--ur-line:#dce8dc;--ur-ink:#1b392b}
-*{box-sizing:border-box}
-body{font-family:'IBM Plex Sans Arabic',Inter,Tahoma,sans-serif!important;min-height:100vh;background:radial-gradient(circle at 10% 0,#dcebd8 0,transparent 34%),linear-gradient(145deg,#f6f9f4,#edf4ec)!important;color:var(--ur-ink)!important;display:grid;place-items:center;padding:22px!important}
-main{width:min(100%,470px);max-width:470px!important;margin:20px auto!important;background:#fff!important;border:1px solid var(--ur-line);border-radius:24px!important;padding:clamp(24px,6vw,38px)!important;box-shadow:0 24px 70px #123d2d18;position:relative;overflow:hidden}
-main:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,var(--ur-gold),#8dbb8a,var(--ur-green))}
-main>a:first-child{display:inline-flex;align-items:center;gap:8px;color:var(--ur-green);font-size:13px;font-weight:800;text-decoration:none;margin-bottom:18px}
-main>a:first-child:before{content:"🌱";font-size:22px}
-h1{font-size:32px;color:var(--ur-forest)!important;margin:0 0 8px}
-main>p{color:#65796c;line-height:1.9}
-label{display:block;font-size:14px;font-weight:800;color:#355943;margin-top:14px}
-input{width:100%;min-height:50px;border:1px solid #ccd9ce!important;border-radius:12px!important;padding:12px 14px!important;background:#fbfdfb!important;font:inherit!important}
-input:focus{outline:3px solid #d4e7d0;border-color:var(--ur-green)!important}
-button{width:100%;min-height:49px;border-radius:12px!important;font:800 15px 'IBM Plex Sans Arabic',sans-serif!important;background:var(--ur-green)!important;color:#fff!important;margin:12px 0 4px!important;transition:transform .18s,filter .18s}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-button.secondary{background:#edf4ea!important;color:var(--ur-green)!important;border:1px solid #d9e7d5}
-#passwordHint{font-size:12px;background:#f5f8f2;border-radius:10px;padding:10px 12px;margin:6px 0;color:#62766a}
-#msg{background:#f5f8f3;border:1px solid #e2ebe0;border-radius:12px;padding:12px;margin-top:14px;font-size:13px}
-main>p:last-child{font-size:12px;text-align:center}
-a{color:var(--ur-green)}
-@media(max-width:480px){body{padding:12px!important}main{border-radius:18px!important;padding:24px 19px!important}h1{font-size:28px}}
-</style>
-<meta name="theme-color" content="#123d2d">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="أور الزراعية">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="./pwa.css">
-<script type="module" src="./pwa-client.mjs"></script>
-</head>
-<body>
-<main>
-<a href="./index.html">العودة إلى UR Smart</a>
-<h1>حساب المزارع</h1>
-<p>أنشئ حسابك أو سجّل الدخول إلى المنصة.</p>
-
-<form id="loginForm">
-<label for="email">البريد الإلكتروني</label>
-<input id="email" type="email" required maxlength="254" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="البريد الإلكتروني">
-<label for="password">كلمة المرور</label>
-<input id="password" type="password" required minlength="1" maxlength="256" autocomplete="current-password" aria-describedby="passwordHint" placeholder="كلمة المرور">
-<p id="passwordHint">لإنشاء حساب جديد، استخدم عبارة مرور من 12 حرفًا على الأقل. يمكنك تسجيل الدخول بكلمة مرور حسابك الحالي.</p>
-<button type="submit">تسجيل الدخول</button>
-</form>
-
-<button class="secondary" id="signup" type="button">إنشاء حساب جديد</button>
-<p style="font-size:13px;line-height:1.8">تتلقى إدارة المنصة إشعارًا ببريدك ووقت التسجيل وحالة تأكيد الحساب، والاسم إن كان متاحًا. لا يتضمن الإشعار كلمة المرور أو رموز الدخول.</p>
-<button class="secondary" id="logout" type="button">تسجيل الخروج</button>
-<p id="msg" role="status" aria-live="polite">جارٍ الاتصال...</p>
-<p><a href="./privacy.html">سياسة الخصوصية</a> · <a href="./terms.html">شروط الاستخدام</a></p>
-</main>
-
-<script type="module" src="./auth.mjs?v=20261027-local-sdk"></script>
-</body>
-</html>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://ynsmhtsktbubxfhsekjq.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests; worker-src 'self'; manifest-src 'self'">
+<meta name="theme-color" content="#123d2d"><title>الدخول إلى أور الزراعية</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="./pwa.css"><script type="module" src="./pwa-client.mjs"></script>
+<style>
+:root{color-scheme:light;--forest:#123d2d;--green:#176d4a;--line:#dce8dc;--muted:#607568}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:18px;background:linear-gradient(145deg,#eef5eb,#f8faf6);color:#193b2b;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;display:grid;place-items:center}
+main{width:min(100%,500px);background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,36px);box-shadow:0 20px 60px #123d2d16;position:relative;overflow:hidden}main:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#e7c17a,#8dbb8a,var(--green))}
+.back{display:inline-flex;color:var(--green);font-weight:800;text-decoration:none;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}.logo{width:52px;height:52px;border-radius:17px;background:var(--forest);display:grid;place-items:center;color:#fff;font-size:27px}.brand strong{display:block;font-size:18px;color:var(--forest)}.brand small{display:block;color:var(--muted);font:600 10px Arial,sans-serif;letter-spacing:1.2px}
+h1{font-size:clamp(25px,6vw,32px);line-height:1.4;margin:0 0 7px;color:var(--forest)}.intro{margin:0 0 22px;color:var(--muted);line-height:1.9;font-size:14px}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f0f5ef;padding:6px;border-radius:14px;margin:0 0 20px}.mode-switch button{border:0;border-radius:10px;padding:12px 8px;background:transparent;color:#486451;font:700 14px inherit;cursor:pointer}.mode-switch button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 2px 9px #123d2d12}
+label{display:block;margin:14px 0 7px;font-size:14px;font-weight:800;color:#355943}input{width:100%;min-height:54px;border:1px solid #ccd9ce;border-radius:13px;padding:12px 14px;background:#fbfdfb;font:inherit;font-size:16px;color:#183c2b}input:focus{outline:3px solid #d4e7d0;border-color:var(--green)}input::placeholder{color:#93a398}
+.field-note{font-size:12px;color:#6b7e70;line-height:1.8;margin:6px 2px 0}.password-wrap{display:flex;gap:8px;align-items:stretch}.password-wrap input{min-width:0;flex:1}.show-password{flex:0 0 auto;border:1px solid #d8e5d7;background:#f0f5ef;color:var(--green);border-radius:12px;padding:0 12px;font:700 12px inherit;cursor:pointer}
+.primary,.secondary{width:100%;min-height:54px;border-radius:13px;padding:12px 16px;font:800 16px inherit;cursor:pointer}.primary{border:0;background:var(--green);color:white;margin-top:22px;box-shadow:0 8px 18px #176d4a24}.secondary{border:1px solid #d8e5d7;background:#f1f6ef;color:var(--green);margin-top:10px}button:disabled{opacity:.6;cursor:wait}
+#msg{min-height:48px;padding:12px 14px;border:1px solid #e1ebe0;border-radius:12px;background:#f7faf5;color:#355943;font-size:13px;line-height:1.8;margin:16px 0}.help{margin-top:18px;padding:14px 15px;border-radius:14px;background:#fff9ed;border:1px solid #f0e5c9;color:#6d5b35;font-size:13px;line-height:1.9}.help strong{display:block;margin-bottom:3px}footer{margin-top:17px;text-align:center;color:#718174;font-size:12px;line-height:2}footer a{color:var(--green)}
+@media(max-width:420px){body{padding:10px}main{border-radius:19px;padding:23px 18px}.show-password{padding:0 9px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><main>
+<a class="back" href="./index.html">← العودة إلى أور الزراعية</a>
+<div class="brand"><div class="logo" aria-hidden="true">🌱</div><div><strong>أور الزراعية الذكية</strong><small>UR SMART AGRICULTURE</small></div></div>
+<h1 id="pageTitle">أهلاً بك في أور 🌾</h1><p class="intro" id="pageIntro">سجّل دخولك حتى تتابع مزرعتك وحقولك من مكان واحد. العملية سهلة وتستغرق دقيقة.</p>
+<div class="mode-switch" role="group" aria-label="نوع الحساب"><button id="loginMode" type="button" aria-pressed="true">عندي حساب</button><button id="signupMode" type="button" aria-pressed="false">حساب جديد</button></div>
+<form id="loginForm" novalidate>
+<div id="nameWrap" hidden><label for="fullName">شنو اسمك؟</label><input id="fullName" type="text" maxlength="80" autocomplete="name" placeholder="مثال: أحمد محمد" disabled><p class="field-note">اكتب الاسم الذي تحب أن نناديك به داخل المنصة.</p></div>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" required maxlength="254" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="example@email.com"><p class="field-note">استخدم بريدك الإلكتروني الذي تستطيع فتحه لاستلام رسالة التأكيد.</p>
+<label for="password">كلمة المرور</label><div class="password-wrap"><input id="password" type="password" required minlength="1" maxlength="256" autocomplete="current-password" aria-describedby="passwordHint" placeholder="اكتب كلمة المرور"><button class="show-password" id="togglePassword" type="button" aria-pressed="false">إظهار</button></div><p class="field-note" id="passwordHint">اكتب كلمة المرور التي اخترتها عند إنشاء حسابك.</p>
+<div id="confirmWrap" hidden><label for="confirmPassword">أعد كتابة كلمة المرور</label><input id="confirmPassword" type="password" maxlength="256" autocomplete="new-password" placeholder="اكتبها مرة ثانية" disabled><p class="field-note">حتى نتأكد أنها مكتوبة بشكل صحيح.</p></div>
+<button class="primary" id="submitAuth" type="submit">دخول إلى حسابي</button></form>
+<button class="secondary" id="logout" type="button">تسجيل الخروج من هذا الجهاز</button>
+<p id="msg" role="status" aria-live="polite">جارٍ الاتصال بخدمة الحسابات...</p>
+<div class="help"><strong>تحتاج مساعدة؟</strong> إذا واجهتك صعوبة، اطلب من شخص تثق به مساعدتك في كتابة البريد وكلمة المرور. لا ترسل كلمة المرور لأي شخص، حتى إدارة أور.</div>
+<footer><a href="./privacy.html">سياسة الخصوصية</a> · <a href="./terms.html">شروط الاستخدام</a><br>حسابك يحفظ حقولك وبيانات مزرعتك بأمان.</footer>
+</main><script type="module" src="./auth.mjs?v=20261203-farmer-friendly"></script></body></html>
