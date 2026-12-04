@@ -1,24 +1,21 @@
 # Satellite analysis access model
 
-## Current public launch: free direct analysis
+## Public digital access
 
-Direct Sentinel-2 field analysis is temporarily free during the public launch. The deployment workflow sets the server-only Cloudflare Worker variable `SATELLITE_FREE_LAUNCH=true`.
+Direct Sentinel-2 field analysis, index statistics, and per-pixel imagery are free for authenticated owners of saved fields. There is no per-field payment activation, quote, or manual approval gate for these digital tools.
 
-Free launch includes direct statistics and per-pixel Sentinel-2 imagery for authenticated owners of saved fields. The Worker still verifies the live Supabase session, field ownership, and saved boundary before contacting Copernicus. Browser-supplied flags, headers, hostnames, or account state cannot enable access. Copernicus coverage, cloud-free observations, provider quotas and service availability still apply.
+The Worker verifies the live Supabase session, field ownership, and saved boundary before contacting Copernicus. Browser-supplied flags, headers, hostnames, or account state cannot bypass these checks. Copernicus coverage, cloud-free observations, provider quotas, and service availability still apply; free access does not promise daily new imagery or a field diagnosis.
 
-The temporary flag bypasses only the per-field paid entitlement lookup for direct satellite analysis. It does not change paid research orders, comprehensive or periodic field reports, advertising orders, existing satellite access orders, or their stored payment history. No database migration or destructive data change is needed.
+The public status endpoint reports `paid_service=false` and `free_launch=true` for compatibility with existing clients. The value is now a free-access status, not a temporary launch-only entitlement. The Worker does not query the per-field satellite payment RPC for direct statistics or imagery.
 
-## Re-enable paid satellite access later
+## Services that remain request-based
 
-When UR is ready to monetize direct analysis:
-1. Remove `--var SATELLITE_FREE_LAUNCH:true` from `.github/workflows/deploy-satellite-worker.yml`.
-2. Remove `satellite-access-legacy.html` from the `EXCLUDED_FILES` set in `scripts/build-public-site.mjs`, then restore the paid request link to that page.
-3. Deploy the Worker. Without the exact server-side value `true`, the existing owner-bound `satellite_access_status` RPC is required again.
-4. Restore the paid access request link and pricing/quote language in the public pages.
-5. Confirm the production status endpoint reports `paid_service=true` and that unpaid/expired/wrong-field access fails closed before any Copernicus request.
+Comprehensive field reports, periodic monitoring prepared by the UR team, and research support remain human-prepared services. Their scope, delivery time, and any agreed fee are handled separately with the user. Their existing orders, approval flow, and stored payment history are unchanged.
 
-The existing `satellite_access_orders` table, owner/MFA-admin RLS, quote acceptance, payment verification and expiry logic remain available. Client-entered payment references never activate access. Super Qi may be considered later only after its official payment/verification workflow is confirmed; this release does not claim an automatic Super Qi integration.
+The historical `satellite_access_orders` records, owner/MFA-admin RLS, quote acceptance, payment verification, and expiry logic are retained for audit/history and possible future product decisions. They do not gate direct digital satellite analysis in this release.
+
+No database migration, account change, or destructive data operation is required. No existing farm, field, report, or payment history is deleted.
 
 ## Limits and safety
 
-The free launch does not mean unlimited satellite processing. Existing Copernicus quotas and data availability still govern requests. Authentication, live field ownership and boundary checks remain mandatory. Historical reports and user data are retained. The direct-analysis free launch is not a promise of daily new imagery or a field diagnosis.
+Free access does not mean unlimited satellite processing. Existing Copernicus quotas and data availability still govern requests. Authentication, live field ownership, and boundary checks remain mandatory. Historical reports and user data are retained. Sentinel-2 indices are remote-sensing indicators, not laboratory measurements or confirmed diagnoses.
