@@ -17,6 +17,7 @@ async function fixture(run,{owner=OWNER,boundaryOwner=OWNER,custom}={}){
   const href=String(url);calls.push({url:href,options});
   if(custom){const response=await custom(href,options);if(response)return response;}
   if(href.endsWith('/auth/v1/user'))return json({id:owner,is_anonymous:false});
+  if(href.includes('/rest/v1/research_orders?'))return json([]);
   if(href.includes('/rest/v1/fields?'))return json([{id:FIELD,farms:{owner_id:owner}}]);
   if(href.includes('/rest/v1/field_boundaries?'))return json([{owner_id:boundaryOwner,geometry:GEOMETRY,area_m2:10000}]);
   if(href.includes('/openid-connect/token'))return json({access_token:'fixture-private-upstream-token'});
