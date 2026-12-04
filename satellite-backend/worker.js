@@ -4,7 +4,7 @@ import {handleWeather} from './met-weather.mjs';
 import {handleResearch,researchStatus} from './research-service.mjs';
 import {handlePlantHealth,plantHealthStatus} from './plant-health.mjs';
 import {handleFieldService,fieldServiceStatus} from './field-service.mjs';
-import {checkSatelliteAccess,handleResearchImagery,satellitePaidStatus} from './satellite-access.mjs';
+import {handleResearchImagery,satellitePaidStatus} from './satellite-access.mjs';
 import {handleTerrainGateway} from './terrain-gateway.mjs';
 // UR Smart Sentinel-2 analytics gateway (Cloudflare Worker).
 // Required secrets: SENTINEL_CLIENT_ID, SENTINEL_CLIENT_SECRET.
@@ -84,11 +84,6 @@ async function handleSatellite(req,env,allowed,includedInPaidReport=false){
  if(!br.ok)return reply({error:'Could not read field boundary'},502,allowed);
  const rows=await br.json();const record=rows[0];
  if(!record||record.owner_id!==u.id)return reply({error:'Field boundary unavailable for this account'},404,allowed);
- if(!includedInPaidReport&&env.SATELLITE_FREE_LAUNCH!=='true'){
-  const access=await checkSatelliteAccess(env,headers,field_id);
-  if(!access.available)return reply({error:'Satellite access verification unavailable',code:'SATELLITE_ACCESS_UNAVAILABLE',message:'تعذر التحقق من تفعيل التحليل الفضائي الآن. أعد المحاولة لاحقًا.'},502,allowed);
-  if(!access.active)return reply({error:'Paid satellite access required',code:'SATELLITE_PAYMENT_REQUIRED',message:'التحليل الفضائي خدمة مدفوعة لهذا الحقل. اطلب التفعيل وانتظر تأكيد الدفع من الإدارة.',access_url:'https://ur-smart-urfarmiq.pages.dev/satellite-access.html?field='+encodeURIComponent(field_id)},403,allowed);
- }
  const geometry=validateSatellitePolygon(record.geometry,toUtm);
  const areaM2=Number(record.area_m2);if(!Number.isFinite(areaM2)||areaM2<=0)return reply({error:'Invalid field area'},400,allowed);if(areaM2>2e7)return reply({error:'Field too large for this analysis tier'},413,allowed);
  const oauth=await satelliteFetch(TOKEN_URL,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'client_credentials',client_id:env.SENTINEL_CLIENT_ID,client_secret:env.SENTINEL_CLIENT_SECRET})},15000);
