@@ -51,15 +51,15 @@ export async function verifyPlatform({release=process.env.GITHUB_SHA,fetchImpl=g
  const research=await fetchImpl('https://ur-smart-satellite.alialbatekh111.workers.dev/research/status',{headers:{Origin:origin},signal:AbortSignal.timeout(15000)});
  if(!research.ok||research.headers.get('access-control-allow-origin')!==origin)throw Error('Research backend is unavailable or did not allow the platform origin.');
  const status=await research.json();
- if(status.fee_iqd!==25000||status.manual_admin_approval_required!==true)throw Error('Research backend did not confirm the expected payment gate.');
+ if(status.fee_iqd!==0||status.free_service!==true||status.manual_admin_approval_required!==false)throw Error('Research backend did not confirm the free-service policy.');
  const plant=await fetchImpl('https://ur-smart-satellite.alialbatekh111.workers.dev/plant-health/status',{headers:{Origin:origin},signal:AbortSignal.timeout(15000)});
  if(!plant.ok||plant.headers.get('access-control-allow-origin')!==origin)throw Error('Plant health backend is unavailable or did not allow the platform origin.');
  const plantStatus=await plant.json();
  if(plantStatus.available!==true||plantStatus.free_tier_confirmed!==true)throw Error('Plant health service did not confirm its existing free-tier configuration.');
- const paid=await fetchImpl('https://ur-smart-satellite.alialbatekh111.workers.dev/field-service/status',{headers:{Origin:origin},signal:AbortSignal.timeout(15000)});
- if(!paid.ok||paid.headers.get('access-control-allow-origin')!==origin)throw Error('Paid field service is unavailable or did not allow the platform origin.');
- const paidStatus=await paid.json();
- if(paidStatus.available!==true||paidStatus.manual_admin_approval_required!==true||paidStatus.quote_required!==true||paidStatus.customer_acceptance_required!==true||paidStatus.scheduled_automatically!==false)throw Error('Paid field service did not confirm the quote and payment gate.');
+ const fieldServices=await fetchImpl('https://ur-smart-satellite.alialbatekh111.workers.dev/field-service/status',{headers:{Origin:origin},signal:AbortSignal.timeout(15000)});
+ if(!fieldServices.ok||fieldServices.headers.get('access-control-allow-origin')!==origin)throw Error('Free field services are unavailable or did not allow the platform origin.');
+ const fieldStatus=await fieldServices.json();
+ if(fieldStatus.available!==true||fieldStatus.free_service!==true||fieldStatus.manual_admin_approval_required!==false||fieldStatus.quote_required!==false||fieldStatus.customer_acceptance_required!==false||fieldStatus.scheduled_automatically!==false)throw Error('Field service did not confirm the free-service policy.');
  const satellite=await fetchImpl('https://ur-smart-satellite.alialbatekh111.workers.dev/satellite/status',{headers:{Origin:origin},signal:AbortSignal.timeout(15000)});
  if(!satellite.ok||satellite.headers.get('access-control-allow-origin')!==origin)throw Error('Satellite access service is unavailable or did not allow the platform origin.');
  const satelliteStatus=await satellite.json();
@@ -68,6 +68,6 @@ export async function verifyPlatform({release=process.env.GITHUB_SHA,fetchImpl=g
  if(!terrain.ok||terrain.headers.get('access-control-allow-origin')!==origin)throw Error('Terrain backend is unavailable or did not allow the platform origin.');
  const terrainStatus=await terrain.json();
  if(terrainStatus.available!==true||terrainStatus.lidar!==false||terrainStatus.source_resolution_m!==30||terrainStatus.saved_account_required!==true||terrainStatus.engineering_design!==false)throw Error('Terrain backend did not confirm real DEM configuration and its analysis limits.');
- return {app_url:origin,release,frontend:true,pwa:true,advertising:true,google_mode:advertisingConfig.google.mode,backend_cors:true,research:true,plant_health:true,paid_field_services:true,free_satellite_launch:true,paid_field_services:true,terrain:true};
+ return {app_url:origin,release,frontend:true,pwa:true,advertising:true,google_mode:advertisingConfig.google.mode,backend_cors:true,research:true,plant_health:true,free_research:true,free_field_services:true,free_satellite_analysis:true,terrain:true};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{console.log(JSON.stringify(await verifyPlatform()));}catch(error){console.error(error.message);process.exitCode=1;}}
