@@ -26,14 +26,14 @@
 <noscript><p class="notice error">تحتاج الطلبات إلى JavaScript للاتصال الآمن بحسابك. فعّله ثم أعد تحميل الصفحة.</p></noscript>
 <div id="paidContent" hidden>
 <div class="request-grid">
-<section class="panel" aria-labelledby="newOrderTitle"><p class="kicker">ابدأ بطلب دون تحصيل آلي</p><h2 id="newOrderTitle">طلب خدمة مجانية</h2>
+<section class="panel" aria-labelledby="newOrderTitle"><p class="kicker">خدمة مجانية بالكامل</p><h2 id="newOrderTitle">طلب خدمة مجانية</h2>
 <form id="orderForm" autocomplete="off"><fieldset id="orderFields" disabled>
 <label for="serviceType">الخدمة</label><select id="serviceType"><option value="field_report">تقرير شامل للحقل</option><option value="field_monitoring">متابعة الحقل الدورية</option></select>
 <p id="serviceDescription" class="hint"></p>
 <label for="orderField">الحقل المحفوظ في حسابك</label><div class="field-row"><select id="orderField" required disabled><option value="">جارٍ تحميل حقولك…</option></select><button id="refreshFields" class="text-button" type="button">تحديث</button></div><p id="fieldsStatus" class="hint" role="status"></p><a class="quiet-link" href="./field-map.html">إضافة حقل وحدوده ←</a><p class="hint boundary-policy">يتطلب التنفيذ حقلًا مملوكًا لحسابك وحدودًا محفوظة له على الخريطة. احفظ حدود الحقل قبل بدء التحليل.</p>
 <div id="monitoringControls" class="monitoring-controls" hidden><div><label for="cadenceDays">الفاصل المقترح بين التقارير</label><select id="cadenceDays"><option value="7">كل ٧ أيام</option><option value="14" selected>كل ١٤ يومًا</option><option value="30">كل ٣٠ يومًا</option></select></div><div><label for="reportCount">عدد التقارير المقترح</label><input id="reportCount" type="number" min="2" max="12" step="1" value="4"></div><p class="hint">متابعة عند الطلب: يبدأ موعد التقرير التالي بعد إتمام التقرير السابق بالفاصل المتفق عليه. لا تُنشأ تقارير تاريخية للفترات الفائتة ولا يبدأ التنفيذ تلقائيًا.</p></div>
 <label for="orderNotes">ما الذي تريد متابعته؟ <span class="optional">اختياري</span></label><textarea id="orderNotes" maxlength="1500" rows="4" placeholder="مثال: متابعة تغيّر الغطاء النباتي لحقل الحنطة ومراجعة ظروف الطقس"></textarea>
-<p class="hint">لا تُدرج كلمات مرور أو معلومات حساسة. إنشاء الطلب لا يؤكد الدفع ولا يبدأ معالجة تلقائية.</p><button id="createOrder" class="button primary full" type="submit">إنشاء طلب مجاني</button>
+<p class="hint">لا تُدرج كلمات مرور أو معلومات حساسة. إنشاء الطلب مجاني، ويبدأ التنفيذ عند الاستحقاق بعد التحقق من ملكية الحقل وحدوده.</p><button id="createOrder" class="button primary full" type="submit">إنشاء طلب مجاني</button>
 </fieldset></form><p id="createStatus" class="status" role="status" hidden></p></section>
 <section class="panel" aria-labelledby="ordersTitle"><div class="section-heading"><div><p class="kicker">طلباتك فقط</p><h2 id="ordersTitle">طلباتي</h2></div><button id="refreshOrders" class="button secondary" type="button" disabled>تحديث</button></div><p class="hint">اختر طلبًا لمراجعة العرض أو إنشاء تقرير مستحق أو قراءة تقاريره السابقة.</p><p id="ordersStatus" class="hint" role="status"></p><div id="ordersList" class="orders-list"></div></section>
 </div>
