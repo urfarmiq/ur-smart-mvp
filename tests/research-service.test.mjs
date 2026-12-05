@@ -53,7 +53,7 @@ async function fixture(run,settings={}){
 
 test('research status uses the existing free Gemini gate and never exposes a secret',async()=>{
  const status=researchStatus(ENV);
- assert.equal(status.available,true);assert.equal(status.model,DEFAULT_GEMINI_MODEL);assert.equal(status.fee_iqd,25000);assert.equal(status.manual_admin_approval_required,true);assert.equal(status.reports_are_unreviewed_drafts,true);assert.equal(status.limits.csv_rows,5000);
+ assert.equal(status.available,true);assert.equal(status.model,DEFAULT_GEMINI_MODEL);assert.equal(status.fee_iqd,0);assert.equal(status.free_service,true);assert.equal(status.manual_admin_approval_required,false);assert.equal(status.reports_are_unreviewed_drafts,true);assert.equal(status.limits.csv_rows,5000);
  assert.ok(!JSON.stringify(status).includes(ENV.GEMINI_API_KEY));
  for(const env of [{},{...ENV,GEMINI_FREE_TIER_CONFIRMED:'false'},{...ENV,GEMINI_MODEL:'gemini-paid-pro'}]){
   const response=await handleResearch(request(),env);assert.equal(response.status,503);assert.ok(!JSON.stringify(await response.json()).includes(ENV.GEMINI_API_KEY));
@@ -61,7 +61,7 @@ test('research status uses the existing free Gemini gate and never exposes a sec
  assert.equal((await handleResearch(new Request('https://worker.test/research'),ENV)).status,405);
 });
 
-test('authentication, ownership, and manual payment approval block execution before Gemini or claims',async()=>{
+test('authentication, ownership, and legacy order approval block execution before Gemini or claims',async()=>{
  assert.equal((await handleResearch(request(undefined,{Authorization:''}),ENV)).status,401);
  for(const [settings,status,code] of [[{authStatus:401},401,'AUTH_REQUIRED'],[{orders:[]},404,'ORDER_UNAVAILABLE'],[{order:{owner_id:OTHER}},404,'ORDER_UNAVAILABLE'],[{order:{status:'waiting_payment',approved_at:null}},403,'ORDER_NOT_APPROVED'],[{order:{status:'approved',approved_at:null}},403,'ORDER_NOT_APPROVED'],[{order:{status:'rejected'}},403,'ORDER_NOT_APPROVED']])await fixture(async calls=>{
   const response=await handleResearch(request(),ENV);assert.equal(response.status,status);assert.equal((await response.json()).code,code);assert.equal(count(calls,'/rpc/').length,0);assert.equal(count(calls,'googleapis').length,0);
