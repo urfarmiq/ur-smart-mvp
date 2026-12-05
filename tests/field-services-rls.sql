@@ -1,4 +1,4 @@
--- Run the COMPLETE script in one session after the paid-field-services migration.
+-- Run the COMPLETE script in one session after the field-services and free-launch migrations.
 -- Synthetic accounts have no email/phone. All fixtures and test helpers ROLLBACK.
 -- No external requests, real-account changes, payments or persistent test rows.
 begin;
@@ -82,7 +82,11 @@ select pg_temp.expect_sqlstate($q$select public.create_field_service_order('0000
 select pg_temp.expect_sqlstate($q$select public.create_field_service_order('00000000-0000-4000-8000-00000000c202','field_monitoring',null,1,2)$q$,'22023');
 select pg_temp.expect_sqlstate($q$select public.create_field_service_order('00000000-0000-4000-8000-00000000c202','field_monitoring',null,7,13)$q$,'22023');
 select set_config('ur.field.order',(public.create_field_service_order('00000000-0000-4000-8000-00000000c202','field_monitoring','  Fixture request  ',7,2)->>'id'),true);
-select pg_temp.assert_true((select status='waiting_quote' and quote_iqd is null and request_note='Fixture request' from public.field_service_orders where id=current_setting('ur.field.order')::uuid),'New order has incorrect initial terms');
+select pg_temp.assert_true((select status='approved' and is_free and approved_at is not null and quote_iqd is null and request_note='Fixture request' from public.field_service_orders where id=current_setting('ur.field.order')::uuid),'New order was not created as free and approved');
+reset role;
+update public.field_service_orders set is_free=false,status='waiting_quote',approved_by=null,approved_at=null,next_due_at=null where id=current_setting('ur.field.order')::uuid;
+set local role authenticated;
+select pg_temp.actor('00000000-0000-4000-8000-00000000c102');
 select pg_temp.expect_sqlstate(format('select public.quote_field_service_order(%L,1000,%L)',current_setting('ur.field.order'),'Forged quote'),'42501');
 select pg_temp.expect_sqlstate(format('select private.quote_field_service_order(%L,1000,%L)',current_setting('ur.field.order'),'Forged private quote'),'42501');
 select pg_temp.expect_sqlstate(format('select public.review_field_service_payment(%L,%L)',current_setting('ur.field.order'),'approve'),'42501');
