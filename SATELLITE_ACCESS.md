@@ -8,13 +8,13 @@ The Worker verifies the live Supabase session, field ownership, and saved bounda
 
 The public status endpoint reports `paid_service=false` and `free_launch=true` for compatibility with existing clients. The value is now a free-access status, not a temporary launch-only entitlement. The Worker does not query the per-field satellite payment RPC for direct statistics or imagery.
 
-## Services that remain request-based
+## Free field and research services
 
-Comprehensive field reports, periodic monitoring prepared by the UR team, and research support remain human-prepared services. Their scope, delivery time, and any agreed fee are handled separately with the user. Their existing orders, approval flow, and stored payment history are unchanged.
+New comprehensive field reports, periodic monitoring and research orders are free. New orders are approved automatically after the server verifies account ownership and the selected field. Field boundaries, report due dates, report quotas, consent, data-source checks and research result validation remain enforced. Historical paid orders retain their original payment data and review workflow; no old rows are rewritten.
 
 The historical `satellite_access_orders` records, owner/MFA-admin RLS, quote acceptance, payment verification, and expiry logic are retained for audit/history and possible future product decisions. They do not gate direct digital satellite analysis in this release.
 
-No database migration, account change, or destructive data operation is required. No existing farm, field, report, or payment history is deleted.
+The free-service migrations are additive: they add explicit `is_free` flags and limited read grants without deleting or rewriting existing farms, fields, reports, accounts or historical payment records.
 
 ## Limits and safety
 
