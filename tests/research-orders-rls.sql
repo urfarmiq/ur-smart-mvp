@@ -1,7 +1,10 @@
--- Run the COMPLETE script in one SQL session after the research-orders migration.
+-- Run the COMPLETE script in one SQL session after the research-orders and free-launch migrations.
 -- All fixtures are synthetic, have no email/phone, and are removed by ROLLBACK.
 -- No HTTP calls, payment provider actions, real-account edits or persistent rows.
 begin;
+create function pg_temp.legacy_research_order(p_id uuid)
+returns void language plpgsql security definer set search_path='' as $
+begin update public.research_orders set is_free=false,fee_iqd=25000,status='waiting_payment',approved_by=null,approved_at=null where id=p_id; end $;
 insert into auth.users (id,aud,role,email_confirmed_at,is_anonymous,raw_user_meta_data,created_at)
 values
  ('00000000-0000-4000-8000-00000000f101','authenticated','authenticated',now(),false,'{}',now()),
@@ -27,7 +30,7 @@ set local request.jwt.claim.sub = '';
 set local request.jwt.claims = '{"role":"anon"}';
 do $$ begin
   begin perform public.create_research_order('Fixture topic','combined');
-    raise exception 'Anonymous visitor created a paid order';
+    raise exception 'Anonymous visitor created a research order';
   exception when insufficient_privilege then null; end;
   begin perform id from public.research_orders;
     raise exception 'Anonymous visitor read research orders';
@@ -49,14 +52,14 @@ set local request.jwt.claim.sub = '00000000-0000-4000-8000-00000000f104';
 set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-00000000f104","role":"authenticated","is_anonymous":false}';
 do $$ begin
   begin perform public.create_research_order('Fixture topic','combined');
-    raise exception 'Unconfirmed account created a paid order';
+    raise exception 'Unconfirmed account created a research order';
   exception when insufficient_privilege then null; end;
 end $$;
 set local request.jwt.claim.sub = '00000000-0000-4000-8000-00000000f105';
 set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-00000000f105","role":"authenticated","is_anonymous":true}';
 do $$ begin
   begin perform public.create_research_order('Fixture topic','combined');
-    raise exception 'Anonymous sign-in account created a paid order';
+    raise exception 'Anonymous sign-in account created a research order';
   exception when insufficient_privilege then null; end;
 end $$;
 
@@ -65,14 +68,18 @@ set local request.jwt.claims = '{"sub":"00000000-0000-4000-8000-00000000f102","r
 do $$
 declare created jsonb; bad_topic text;
 begin
-  created := public.create_research_order('  Synthetic paid research  ','combined','TEST-TRANSFER-REFERENCE');
+  created := public.create_research_order('  Synthetic free research  ','combined',null);
   perform set_config('ur.research.order',created->>'id',true);
-  if created->>'status' <> 'waiting_payment' or (created->>'fee_iqd')::int <> 25000
+  if created->>'status' <> 'approved' or (created->>'fee_iqd')::int <> 0 or created->>'is_free' <> 'true'
      or created ?| array['run_token','approved_by','owner_id'] then
-    raise exception 'Create result changed fixed fee, initial state or safe shape';
+    raise exception 'Create result did not return a free approved order or safe shape';
   end if;
-  if (select topic from public.research_orders where id=(created->>'id')::uuid) <> 'Synthetic paid research' then
+  if (select topic from public.research_orders where id=(created->>'id')::uuid) <> 'Synthetic free research' then
     raise exception 'Topic was not normalized';
+  end if;
+  perform pg_temp.legacy_research_order((created->>'id')::uuid);
+  if not exists(select 1 from public.research_orders where id=(created->>'id')::uuid and status='waiting_payment' and fee_iqd=25000 and not is_free) then
+    raise exception 'Historical paid-order fixture was not preserved';
   end if;
   foreach bad_topic in array array[null,'',' ',repeat('x',2001)] loop
     begin perform public.create_research_order(bad_topic,'combined');
@@ -224,8 +231,8 @@ do $$ declare target uuid := current_setting('ur.research.order')::uuid; begin
   if (select count(*) from private.research_runs where order_id=target) <> 1 then
     raise exception 'Rejected duplicate claim consumed a quota slot';
   end if;
-  begin update public.research_orders set fee_iqd=24999 where id=target;
-    raise exception 'Database constraint permitted a different research fee';
+  begin update public.research_orders set fee_iqd=-1 where id=target;
+    raise exception 'Database constraint permitted a negative research fee';
   exception when check_violation then null; end;
 end $$;
 

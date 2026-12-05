@@ -1,6 +1,6 @@
-# Paid field services
+# Historical paid field services
 
-Paid offerings include researcher support, comprehensive field reports, periodic field reports and [direct satellite access](./SATELLITE_ACCESS.md). The existing researcher workflow and its stored payment amounts remain unchanged. Public cards say **مدفوعة**; new field services have no fixed advertised price. Satellite processing included in an already paid report does not require another direct-access order.
+**Current policy:** new comprehensive field reports, periodic field monitoring and research orders are free and auto-approved. Direct satellite analysis is also free. The additive migration marks new free orders with `is_free=true`; historical orders keep `is_free=false`, their original quote/payment audit data, and their existing status. The quote and payment workflow below applies only to those legacy paid orders and is retained for audit/continuity. No new customer-facing paid order should be created.
 
 ## Customer and administrator flow
 
@@ -14,7 +14,7 @@ There is no automatic payment collection, recurring billing, scheduler, notifica
 
 ## Report sources and quality
 
-The backend rechecks the live Supabase identity, owned order, paid approval, field and boundary before claiming a run. It calls the existing authenticated Sentinel route and MET Norway weather service, loads owner-scoped irrigation logs, and optionally requests a text interpretation through the already configured free-tier Gemini gate. Source dates, coverage and limitations accompany the report. Repeated satellite acquisition dates are marked as the same scene and do not produce invented change values.
+The backend rechecks the live Supabase identity, owned order, free-service or historical paid approval, field and boundary before claiming a run. It calls the existing authenticated Sentinel route and MET Norway weather service, loads owner-scoped irrigation logs, and optionally requests a text interpretation through the already configured free-tier Gemini gate. Source dates, coverage and limitations accompany the report. Repeated satellite acquisition dates are marked as the same scene and do not produce invented change values.
 
 A partial report from available sources is labelled `needs_review` and counts toward the accepted plan, as disclosed before quote acceptance. Complete source failure is saved as `failed`, does not consume a report, and has bounded retries. Reports are automated and have not been reviewed by an agronomist. They do not certify disease, soil nutrients, pesticide doses or yield.
 

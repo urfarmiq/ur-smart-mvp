@@ -139,15 +139,15 @@ async function researchFixture(run,{pending=false,foreignBoundary=false}={}){
  try{return await run(calls);}finally{globalThis.fetch=old;assert.deepEqual(unexpected,[]);}
 }
 
-test('research routes expose free-tier readiness independently of satellite credentials and retain CORS',async()=>{
+test('research routes expose free-service readiness independently of satellite credentials and retain CORS',async()=>{
  const env={SUPABASE_URL:environment.SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY:'public',GEMINI_API_KEY:'private-gemini-fixture-secret',GEMINI_FREE_TIER_CONFIRMED:'true'};
  const response=await worker.fetch(new Request('https://worker.test/research/status',{headers:{Origin:researchOrigin}}),env);
  assert.equal(response.status,200);assert.equal(response.headers.get('access-control-allow-origin'),researchOrigin);
- const status=await response.json();assert.equal(status.available,true);assert.equal(status.fee_iqd,25000);assert.equal(status.manual_admin_approval_required,true);assert.ok(!JSON.stringify(status).includes(env.GEMINI_API_KEY));
+ const status=await response.json();assert.equal(status.available,true);assert.equal(status.fee_iqd,0);assert.equal(status.free_service,true);assert.equal(status.manual_admin_approval_required,false);assert.ok(!JSON.stringify(status).includes(env.GEMINI_API_KEY));
  const get=await worker.fetch(new Request('https://worker.test/research',{headers:{Origin:researchOrigin}}),env);assert.equal(get.status,405);assert.equal(get.headers.get('access-control-allow-origin'),researchOrigin);
 });
 
-test('research route blocks foreign origins, missing sessions and pending payment before claims or providers',async()=>{
+test('research route blocks foreign origins, missing sessions and pending legacy orders before claims or providers',async()=>{
  await researchFixture(async calls=>{
   const denied=await worker.fetch(new Request('https://worker.test/research',{method:'POST',headers:{Origin:'https://foreign.example'},body:'{}'}),researchEnvironment);assert.equal(denied.status,403);assert.equal(calls.length,0);
   const missing=await worker.fetch(new Request('https://worker.test/research',{method:'POST',headers:{Origin:researchOrigin},body:'{}'}),researchEnvironment);assert.equal(missing.status,401);assert.equal(calls.length,0);

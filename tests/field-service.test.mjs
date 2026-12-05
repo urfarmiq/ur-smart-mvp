@@ -28,7 +28,7 @@ function weather(){
 async function fixture(run,settings={}){
  const originalFetch=globalThis.fetch,originalCaches=globalThis.caches,calls=[],events=[],unexpected=[];
  const env={...ENV,...settings.env},due=iso(Date.now()-3600000);
- const order={id:ORDER,owner_id:OWNER,field_id:FIELD,service_type:'field_monitoring',request_note:'متابعة الري وحالة الحقل',cadence_days:7,report_count:3,status:'approved',quote_iqd:10000,quote_scope:'تقرير مصادر في كل فترة مستحقة',quote_version:1,accepted_at:due,approved_at:due,completed_reports:0,period_attempts:0,next_due_at:due,...settings.order};
+ const order={id:ORDER,owner_id:OWNER,field_id:FIELD,service_type:'field_monitoring',request_note:'متابعة الري وحالة الحقل',cadence_days:7,report_count:3,status:'approved',is_free:true,quote_iqd:null,quote_scope:null,quote_version:0,accepted_at:null,approved_at:due,completed_reports:0,period_attempts:0,next_due_at:due,...settings.order};
  const field={id:FIELD,name:'حقل اختبار خاص',crop:'حنطة',area_donum:2.5,soil:'طينية',irrigation:'تنقيط',farms:{owner_id:OWNER},...settings.field};
  const currentScene={...scene(),...settings.scene};
  const satellite=async args=>{events.push('satellite');assert.deepEqual(args,{fieldId:FIELD,sessionToken:TOKEN});if(settings.satelliteThrow)throw Error(ENV.SENTINEL_CLIENT_SECRET);return settings.satelliteResponse?settings.satelliteResponse():json(currentScene,settings.satelliteStatus||200);};
@@ -75,9 +75,9 @@ async function noProviders(settings,body={order_id:ORDER,consent:true},headers={
  return fixture(async({calls,events,env,satellite})=>{const response=await handleFieldService(request(body,headers),env,{satellite});const output=await response.json();assert.ok(!events.includes('satellite'));assert.equal(count(calls,'api.met.no').length,0);assert.equal(count(calls,'googleapis').length,0);assert.equal(count(calls,'finish_field_service_report').length,0);return {response,output,calls,events};},settings);
 }
 
-test('status exposes bounded on-demand payment requirements, independent optional interpretation and no credentials',()=>{
+test('status exposes bounded free on-demand services, independent optional interpretation and no credentials',()=>{
  const status=fieldServiceStatus(ENV);
- assert.equal(status.available,true);assert.equal(status.manual_admin_approval_required,true);assert.equal(status.quote_required,true);assert.equal(status.customer_acceptance_required,true);assert.equal(status.scheduled_automatically,false);assert.equal(status.partial_reports_count_toward_plan,true);
+ assert.equal(status.available,true);assert.equal(status.free_service,true);assert.equal(status.manual_admin_approval_required,false);assert.equal(status.quote_required,false);assert.equal(status.customer_acceptance_required,false);assert.equal(status.scheduled_automatically,false);assert.equal(status.partial_reports_count_toward_plan,true);
  assert.deepEqual(status.service_types,['field_report','field_monitoring']);assert.equal(status.limits.report_attempts,3);assert.equal(status.limits.run_lease_seconds,180);assert.equal(status.limits.user_runs_per_day,5);assert.equal(status.limits.global_runs_per_day,30);assert.equal(status.limits.report_bytes,100*1024);
  for(const secret of [TOKEN,ENV.GEMINI_API_KEY,ENV.SENTINEL_CLIENT_SECRET,ENV.SENTINEL_CLIENT_ID])assert.ok(!JSON.stringify(status).includes(secret));
  assert.equal(fieldServiceStatus().available,false);
@@ -114,8 +114,8 @@ test('owner filtering is explicit and a forged foreign order cannot reach a clai
  }
 });
 
-test('quote acceptance and manual payment confirmation are checked before fields, claim or providers',async()=>{
- for(const order of [{status:'waiting_quote',quote_iqd:null,accepted_at:null,approved_at:null},{status:'quoted',accepted_at:null,approved_at:null},{status:'awaiting_payment',approved_at:null},{approved_at:null},{accepted_at:null},{quote_iqd:0},{status:'rejected'}]){
+test('historical paid orders still require their original quote acceptance and approval',async()=>{
+ for(const order of [{is_free:false,status:'waiting_quote',quote_iqd:null,accepted_at:null,approved_at:null},{is_free:false,status:'quoted',accepted_at:null,approved_at:null},{is_free:false,status:'awaiting_payment',approved_at:null},{is_free:false,approved_at:null},{is_free:false,accepted_at:null},{is_free:false,quote_iqd:0},{is_free:false,status:'rejected'}]){
   const result=await noProviders({order});assert.equal(result.response.status,403);assert.equal(result.output.code,'PAYMENT_REQUIRED');assert.equal(count(result.calls,'/fields?').length,0);assert.equal(count(result.calls,'claim_field_service_report').length,0);
  }
 });
@@ -140,7 +140,7 @@ test('malformed claim capabilities cannot authorize provider work or saving',asy
  }
 });
 
-test('a paid run persists the exact envelope and factual source data only after claim',async()=>{
+test('a free run persists the exact envelope and factual source data only after claim',async()=>{
  await fixture(async({calls,events,order,env,satellite,currentScene,due})=>{
   const response=await handleFieldService(request(),env,{satellite});assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.json();
   assert.equal(body.status,'completed');assert.equal(body.order_status,'approved');assert.equal(body.completed_reports,1);assert.equal(body.report_id,REPORT);assert.equal(body.unreviewed,true);
@@ -157,7 +157,7 @@ test('a paid run persists the exact envelope and factual source data only after 
  });
 });
 
-test('the comprehensive report consumes its single paid report and exposes a completed order separately',async()=>{
+test('the comprehensive report consumes its single free report and exposes a completed order separately',async()=>{
  await fixture(async({env,satellite})=>{const response=await handleFieldService(request(),env,{satellite});assert.equal(response.status,200);const body=await response.json();assert.equal(body.status,'completed');assert.equal(body.order_status,'completed');assert.equal(body.report_number,1);assert.equal(body.completed_reports,1);},{order:{service_type:'field_report',cadence_days:null,report_count:1}});
 });
 
